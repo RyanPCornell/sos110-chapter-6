@@ -662,6 +662,10 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   padding:.2rem .18rem; color:#4a4436;}
 .ev-pat.on,.ev-food.on{background:var(--accent); border-color:var(--accent); color:#fff;}
 .ev-hint{font-size:clamp(.56rem,.88vw,.67rem); color:#8a8069; line-height:1.32; margin-top:.24rem;}
+.ev-hint.dim{font-style:italic; opacity:.85;}
+.ev-assume{margin:.25rem 0 0; padding-left:1rem; list-style:disc;
+  font-size:clamp(.55rem,.86vw,.66rem); color:#6f6653; line-height:1.36;}
+.ev-assume li{margin-bottom:.28rem;}
 .ev-warn{font-size:clamp(.6rem,.95vw,.72rem); color:#A4373A; text-align:center; margin-top:.2rem;}
 .ev-founding{font-size:clamp(.66rem,1.02vw,.78rem); line-height:1.4; color:#5e5340;
   background:rgba(184,160,100,.14); border-left:3px solid var(--accent);
@@ -1269,6 +1273,127 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   .nt-stage{min-height:52vw;}
 }
 
+/* ════ Chapter 6 theme: the census atlas (ch6_theme.py) ════ */
+:root{
+  --ink:#2c2418; --forest:#2c2418; --forest-mid:#2e4a6b; --green:#4f6e3e; --green-light:#c9b48a;
+  --pale:#f6ecd8; --line:#e2d4b6; --muted:#6e604a; --paper:#fffaf0; --gold:#a47722; --amber:#a43a2a;
+  --shadow:0 14px 30px -18px rgba(92,62,18,.45);
+  --a6-frame:1px solid rgba(120,88,36,.17);
+  --a6-soft:0 1px 0 rgba(255,252,242,.9) inset, 0 14px 30px -18px rgba(92,62,18,.42);
+  --a6-ground:
+    radial-gradient(115% 90% at 6% -10%, rgba(255,218,150,.40), rgba(255,218,150,0) 55%),
+    radial-gradient(80% 70% at 106% 110%, rgba(168,77,51,.10), rgba(168,77,51,0) 55%),
+    linear-gradient(162deg,#fcf6e8,#f1e4c8);
+}
+body{background:#1d170f;}
+.deck .slide{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><g opacity='.07'><rect x='54.0' y='470' width='144.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='470' width='139.7' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M59.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='480' r='1.5' fill='%233b2f1f'/><path d='M68.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='480' r='1.5' fill='%233b2f1f'/><path d='M77.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='480' r='1.5' fill='%233b2f1f'/><path d='M86.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='480' r='1.5' fill='%233b2f1f'/><path d='M95.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='480' r='1.5' fill='%233b2f1f'/><path d='M104.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='480' r='1.5' fill='%233b2f1f'/><path d='M113.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='480' r='1.5' fill='%233b2f1f'/><path d='M122.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='480' r='1.5' fill='%233b2f1f'/><path d='M131.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='480' r='1.5' fill='%233b2f1f'/><path d='M140.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='480' r='1.5' fill='%233b2f1f'/><path d='M149.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='480' r='1.5' fill='%233b2f1f'/><path d='M158.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='480' r='1.5' fill='%233b2f1f'/><path d='M167.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='480' r='1.5' fill='%233b2f1f'/><path d='M176.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='480' r='1.5' fill='%233b2f1f'/><path d='M185.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='328.2' cy='480' r='1.5' fill='%233b2f1f'/><path d='M194.0 474 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='336.9' cy='480' r='1.5' fill='%233b2f1f'/><rect x='46.6' y='445' width='151.4' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='445' width='146.9' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M51.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='455' r='1.5' fill='%233b2f1f'/><path d='M60.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='455' r='1.5' fill='%233b2f1f'/><path d='M69.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='455' r='1.5' fill='%233b2f1f'/><path d='M78.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='455' r='1.5' fill='%233b2f1f'/><path d='M87.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='455' r='1.5' fill='%233b2f1f'/><path d='M96.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='455' r='1.5' fill='%233b2f1f'/><path d='M105.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='455' r='1.5' fill='%233b2f1f'/><path d='M114.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='455' r='1.5' fill='%233b2f1f'/><path d='M123.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='455' r='1.5' fill='%233b2f1f'/><path d='M132.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='455' r='1.5' fill='%233b2f1f'/><path d='M141.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='455' r='1.5' fill='%233b2f1f'/><path d='M150.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='455' r='1.5' fill='%233b2f1f'/><path d='M159.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='455' r='1.5' fill='%233b2f1f'/><path d='M168.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='455' r='1.5' fill='%233b2f1f'/><path d='M177.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='328.2' cy='455' r='1.5' fill='%233b2f1f'/><path d='M186.6 449 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='336.9' cy='455' r='1.5' fill='%233b2f1f'/><rect x='60.5' y='420' width='137.5' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='420' width='133.4' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M65.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='430' r='1.5' fill='%233b2f1f'/><path d='M74.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='430' r='1.5' fill='%233b2f1f'/><path d='M83.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='430' r='1.5' fill='%233b2f1f'/><path d='M92.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='430' r='1.5' fill='%233b2f1f'/><path d='M101.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='430' r='1.5' fill='%233b2f1f'/><path d='M110.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='430' r='1.5' fill='%233b2f1f'/><path d='M119.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='430' r='1.5' fill='%233b2f1f'/><path d='M128.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='430' r='1.5' fill='%233b2f1f'/><path d='M137.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='430' r='1.5' fill='%233b2f1f'/><path d='M146.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='430' r='1.5' fill='%233b2f1f'/><path d='M155.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='430' r='1.5' fill='%233b2f1f'/><path d='M164.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='430' r='1.5' fill='%233b2f1f'/><path d='M173.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='430' r='1.5' fill='%233b2f1f'/><path d='M182.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='430' r='1.5' fill='%233b2f1f'/><path d='M191.5 424 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='328.2' cy='430' r='1.5' fill='%233b2f1f'/><rect x='70.0' y='395' width='128.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='395' width='124.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M75.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='405' r='1.5' fill='%233b2f1f'/><path d='M84.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='405' r='1.5' fill='%233b2f1f'/><path d='M93.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='405' r='1.5' fill='%233b2f1f'/><path d='M102.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='405' r='1.5' fill='%233b2f1f'/><path d='M111.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='405' r='1.5' fill='%233b2f1f'/><path d='M120.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='405' r='1.5' fill='%233b2f1f'/><path d='M129.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='405' r='1.5' fill='%233b2f1f'/><path d='M138.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='405' r='1.5' fill='%233b2f1f'/><path d='M147.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='405' r='1.5' fill='%233b2f1f'/><path d='M156.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='405' r='1.5' fill='%233b2f1f'/><path d='M165.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='405' r='1.5' fill='%233b2f1f'/><path d='M174.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='405' r='1.5' fill='%233b2f1f'/><path d='M183.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='405' r='1.5' fill='%233b2f1f'/><path d='M192.0 399 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='405' r='1.5' fill='%233b2f1f'/><rect x='62.9' y='370' width='135.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='370' width='131.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M67.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='380' r='1.5' fill='%233b2f1f'/><path d='M76.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='380' r='1.5' fill='%233b2f1f'/><path d='M85.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='380' r='1.5' fill='%233b2f1f'/><path d='M94.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='380' r='1.5' fill='%233b2f1f'/><path d='M103.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='380' r='1.5' fill='%233b2f1f'/><path d='M112.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='380' r='1.5' fill='%233b2f1f'/><path d='M121.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='380' r='1.5' fill='%233b2f1f'/><path d='M130.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='380' r='1.5' fill='%233b2f1f'/><path d='M139.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='380' r='1.5' fill='%233b2f1f'/><path d='M148.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='380' r='1.5' fill='%233b2f1f'/><path d='M157.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='380' r='1.5' fill='%233b2f1f'/><path d='M166.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='380' r='1.5' fill='%233b2f1f'/><path d='M175.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='380' r='1.5' fill='%233b2f1f'/><path d='M184.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='380' r='1.5' fill='%233b2f1f'/><path d='M193.9 374 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='328.2' cy='380' r='1.5' fill='%233b2f1f'/><rect x='66.3' y='345' width='131.7' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='345' width='127.8' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M71.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='355' r='1.5' fill='%233b2f1f'/><path d='M80.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='355' r='1.5' fill='%233b2f1f'/><path d='M89.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='355' r='1.5' fill='%233b2f1f'/><path d='M98.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='355' r='1.5' fill='%233b2f1f'/><path d='M107.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='355' r='1.5' fill='%233b2f1f'/><path d='M116.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='355' r='1.5' fill='%233b2f1f'/><path d='M125.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='355' r='1.5' fill='%233b2f1f'/><path d='M134.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='355' r='1.5' fill='%233b2f1f'/><path d='M143.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='355' r='1.5' fill='%233b2f1f'/><path d='M152.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='355' r='1.5' fill='%233b2f1f'/><path d='M161.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='355' r='1.5' fill='%233b2f1f'/><path d='M170.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='355' r='1.5' fill='%233b2f1f'/><path d='M179.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='310.8' cy='355' r='1.5' fill='%233b2f1f'/><path d='M188.3 349 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='319.5' cy='355' r='1.5' fill='%233b2f1f'/><rect x='84.0' y='320' width='114.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='320' width='110.5' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M89.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='330' r='1.5' fill='%233b2f1f'/><path d='M98.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='330' r='1.5' fill='%233b2f1f'/><path d='M107.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='330' r='1.5' fill='%233b2f1f'/><path d='M116.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='330' r='1.5' fill='%233b2f1f'/><path d='M125.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='330' r='1.5' fill='%233b2f1f'/><path d='M134.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='330' r='1.5' fill='%233b2f1f'/><path d='M143.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='330' r='1.5' fill='%233b2f1f'/><path d='M152.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='330' r='1.5' fill='%233b2f1f'/><path d='M161.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='330' r='1.5' fill='%233b2f1f'/><path d='M170.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='330' r='1.5' fill='%233b2f1f'/><path d='M179.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='330' r='1.5' fill='%233b2f1f'/><path d='M188.0 324 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='330' r='1.5' fill='%233b2f1f'/><rect x='90.1' y='295' width='107.9' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='295' width='104.7' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M95.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='305' r='1.5' fill='%233b2f1f'/><path d='M104.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='305' r='1.5' fill='%233b2f1f'/><path d='M113.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='305' r='1.5' fill='%233b2f1f'/><path d='M122.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='305' r='1.5' fill='%233b2f1f'/><path d='M131.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='305' r='1.5' fill='%233b2f1f'/><path d='M140.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='305' r='1.5' fill='%233b2f1f'/><path d='M149.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='305' r='1.5' fill='%233b2f1f'/><path d='M158.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='305' r='1.5' fill='%233b2f1f'/><path d='M167.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='305' r='1.5' fill='%233b2f1f'/><path d='M176.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='305' r='1.5' fill='%233b2f1f'/><path d='M185.1 299 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='305' r='1.5' fill='%233b2f1f'/><rect x='87.7' y='270' width='110.3' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='270' width='107.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M92.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='280' r='1.5' fill='%233b2f1f'/><path d='M101.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='280' r='1.5' fill='%233b2f1f'/><path d='M110.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='280' r='1.5' fill='%233b2f1f'/><path d='M119.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='280' r='1.5' fill='%233b2f1f'/><path d='M128.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='280' r='1.5' fill='%233b2f1f'/><path d='M137.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='280' r='1.5' fill='%233b2f1f'/><path d='M146.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='280' r='1.5' fill='%233b2f1f'/><path d='M155.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='280' r='1.5' fill='%233b2f1f'/><path d='M164.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='280' r='1.5' fill='%233b2f1f'/><path d='M173.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='280' r='1.5' fill='%233b2f1f'/><path d='M182.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='293.3' cy='280' r='1.5' fill='%233b2f1f'/><path d='M191.7 274 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='302.0' cy='280' r='1.5' fill='%233b2f1f'/><rect x='99.1' y='245' width='98.9' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='245' width='95.9' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M104.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='255' r='1.5' fill='%233b2f1f'/><path d='M113.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='255' r='1.5' fill='%233b2f1f'/><path d='M122.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='255' r='1.5' fill='%233b2f1f'/><path d='M131.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='255' r='1.5' fill='%233b2f1f'/><path d='M140.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='255' r='1.5' fill='%233b2f1f'/><path d='M149.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='255' r='1.5' fill='%233b2f1f'/><path d='M158.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='255' r='1.5' fill='%233b2f1f'/><path d='M167.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='255' r='1.5' fill='%233b2f1f'/><path d='M176.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='255' r='1.5' fill='%233b2f1f'/><path d='M185.1 249 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='284.6' cy='255' r='1.5' fill='%233b2f1f'/><rect x='115.5' y='220' width='82.5' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='220' width='80.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M120.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='230' r='1.5' fill='%233b2f1f'/><path d='M129.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='230' r='1.5' fill='%233b2f1f'/><path d='M138.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='230' r='1.5' fill='%233b2f1f'/><path d='M147.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='230' r='1.5' fill='%233b2f1f'/><path d='M156.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='230' r='1.5' fill='%233b2f1f'/><path d='M165.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='230' r='1.5' fill='%233b2f1f'/><path d='M174.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='230' r='1.5' fill='%233b2f1f'/><path d='M183.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='230' r='1.5' fill='%233b2f1f'/><path d='M192.5 224 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='275.8' cy='230' r='1.5' fill='%233b2f1f'/><rect x='120.2' y='195' width='77.8' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='195' width='75.4' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M125.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='205' r='1.5' fill='%233b2f1f'/><path d='M134.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='205' r='1.5' fill='%233b2f1f'/><path d='M143.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='205' r='1.5' fill='%233b2f1f'/><path d='M152.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='205' r='1.5' fill='%233b2f1f'/><path d='M161.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='205' r='1.5' fill='%233b2f1f'/><path d='M170.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='205' r='1.5' fill='%233b2f1f'/><path d='M179.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='205' r='1.5' fill='%233b2f1f'/><path d='M188.2 199 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='205' r='1.5' fill='%233b2f1f'/><rect x='125.0' y='170' width='73.0' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='170' width='70.8' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M130.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='180' r='1.5' fill='%233b2f1f'/><path d='M139.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='180' r='1.5' fill='%233b2f1f'/><path d='M148.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='180' r='1.5' fill='%233b2f1f'/><path d='M157.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='180' r='1.5' fill='%233b2f1f'/><path d='M166.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='180' r='1.5' fill='%233b2f1f'/><path d='M175.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='180' r='1.5' fill='%233b2f1f'/><path d='M184.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='258.4' cy='180' r='1.5' fill='%233b2f1f'/><path d='M193.0 174 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='267.1' cy='180' r='1.5' fill='%233b2f1f'/><rect x='139.9' y='145' width='58.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='145' width='56.3' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M144.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='155' r='1.5' fill='%233b2f1f'/><path d='M153.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='155' r='1.5' fill='%233b2f1f'/><path d='M162.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='155' r='1.5' fill='%233b2f1f'/><path d='M171.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='155' r='1.5' fill='%233b2f1f'/><path d='M180.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='240.9' cy='155' r='1.5' fill='%233b2f1f'/><path d='M189.9 149 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='249.7' cy='155' r='1.5' fill='%233b2f1f'/><rect x='153.2' y='120' width='44.8' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='120' width='43.4' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M158.2 124 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='130' r='1.5' fill='%233b2f1f'/><path d='M167.2 124 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='130' r='1.5' fill='%233b2f1f'/><path d='M176.2 124 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='130' r='1.5' fill='%233b2f1f'/><path d='M185.2 124 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='130' r='1.5' fill='%233b2f1f'/><rect x='160.7' y='95' width='37.3' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='95' width='36.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M165.7 99 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='105' r='1.5' fill='%233b2f1f'/><path d='M174.7 99 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='105' r='1.5' fill='%233b2f1f'/><path d='M183.7 99 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='223.5' cy='105' r='1.5' fill='%233b2f1f'/><path d='M192.7 99 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='232.2' cy='105' r='1.5' fill='%233b2f1f'/><rect x='171.9' y='70' width='26.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='70' width='25.3' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M176.9 74 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='80' r='1.5' fill='%233b2f1f'/><path d='M185.9 74 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='214.7' cy='80' r='1.5' fill='%233b2f1f'/><rect x='185.9' y='45' width='12.1' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><rect x='202' y='45' width='11.8' height='21' rx='4' fill='none' stroke='%233b2f1f' stroke-width='1.6'/><path d='M190.9 49 l6 13' stroke='%233b2f1f' stroke-width='1.1'/><circle cx='206.0' cy='55' r='1.5' fill='%233b2f1f'/><path d='M200 495 V30' stroke='%233b2f1f' stroke-width='2'/></g></svg>") no-repeat right -3.4rem bottom -5.2rem/clamp(11rem,16vw,15.5rem) auto, var(--a6-ground);}
+.deck .slide:not(.active) *{animation-play-state:paused!important;}
+.deck .slide.title-slide{background:#14100a;}
+.heading{color:#2c2418; font-weight:900; letter-spacing:-.005em;}
+.eyebrow{color:var(--accent,#2e4a6b); font-variant:small-caps; letter-spacing:.09em; font-weight:800;}
+.eyebrow::before{width:.82em!important; height:.82em!important; border-radius:0!important; background:var(--accent,#2e4a6b)!important;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><rect x='0.5' y='9.6' width='11' height='1.9' rx='.9'/><rect x='1.6' y='7.3' width='8.8' height='1.9' rx='.9'/><rect x='2.8' y='5' width='6.4' height='1.9' rx='.9'/><rect x='3.9' y='2.7' width='4.2' height='1.9' rx='.9'/><rect x='4.9' y='.4' width='2.2' height='1.9' rx='.9'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><rect x='0.5' y='9.6' width='11' height='1.9' rx='.9'/><rect x='1.6' y='7.3' width='8.8' height='1.9' rx='.9'/><rect x='2.8' y='5' width='6.4' height='1.9' rx='.9'/><rect x='3.9' y='2.7' width='4.2' height='1.9' rx='.9'/><rect x='4.9' y='.4' width='2.2' height='1.9' rx='.9'/></svg>") center/contain no-repeat; transform:translateY(.04em)!important;}
+.lead{color:#463d2e;}
+.bullets li{color:#352e22;}
+.bullets li::before{width:.42rem; height:.42rem; border-radius:50%; background:var(--accent,#2e4a6b); top:.56em;
+  box-shadow:0 0 0 2.5px rgba(255,250,236,.85), 0 0 0 3.5px color-mix(in srgb,var(--accent,#2e4a6b) 42%,transparent);}
+.bullets li.sub::before{background:transparent; border:1.4px solid var(--accent,#2e4a6b); box-shadow:none; box-sizing:border-box;}
+.bullets li strong,.bullets li .b-head{color:#2c2418;}
+.bullets li u,.bullets li .hl{text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);}
+.footer{color:#9c8e73;}
+.note{background:#fdf4df; border-left:3px solid var(--accent,#2e4a6b); color:#463d2e; border-radius:0 12px 12px 0;}
+
+/* chrome: the progress rule is the growth stripes, pinned so each year keeps its place */
+.topbar{background:rgba(56,44,24,.08); height:3px;}
+.progress{background-image:linear-gradient(90deg,#b15d39,#a14530,#ba6b3e,#9c3f2d,#9e422e,#ad5636,#ae5736,#ae5737,#b05b38,#c07844,#c58149,#c9894d,#c98a4d,#cd9252,#d8ab6a,#dab170,#ddb877,#e0be80,#e2c489,#e5cb94,#e9d39f,#ebd9aa,#eddcb2,#eedfb9,#f0e1be,#f1e4c5,#f2e6cb,#e3e0d5,#dad9d1,#d1d3ce,#c8cdcb)!important; background-size:100vw 100%!important; background-repeat:no-repeat!important; border-radius:0 3px 3px 0;}
+.hud{background:rgba(34,27,14,.82);}
+.nav-btn{background:rgba(62,46,18,.22);} .nav-btn:hover{background:rgba(62,46,18,.5);}
+.menu{background:rgba(28,22,12,.96);}
+.menu-num{background:#2e4a6b;}
+.menu-item:hover{background:rgba(164,119,34,.22);}
+
+/* title: the growth stripes under the title */
+.pg-band{position:relative; margin-top:clamp(1.4rem,3.4vh,2.2rem); max-width:min(36rem,100%); padding-top:2.1rem;}
+.pg-band svg{display:block; width:100%; height:clamp(16px,2.6vh,24px); border-radius:6px;}
+.pg-ticks span{position:absolute; top:0; transform:translateX(-50%); font:600 clamp(.5rem,.74vw,.64rem)/1.2 'Inter',sans-serif;
+  color:rgba(240,228,204,.78); text-align:center; white-space:nowrap; letter-spacing:.02em;}
+.pg-ticks span b{color:#f1c08f; font-weight:700;}
+.pg-ticks span::after{content:""; position:absolute; left:50%; top:100%; height:.45rem; border-left:1px solid rgba(240,228,204,.5); margin-top:.12rem;}
+.pg-cap{display:flex; justify-content:space-between; gap:.8rem; margin-top:.4rem; font:500 clamp(.5rem,.72vw,.62rem)/1.35 'Inter',sans-serif;
+  color:rgba(240,228,204,.62);}
+.pg-cap span:nth-child(2){text-align:center; flex:1;}
+
+/* frames: rounded atlas plates with one soft warm border */
+.bleed-media,.stack-media{background:linear-gradient(180deg,#fffcf4,#fbf2df)!important; border:var(--a6-frame)!important;
+  border-radius:16px!important; box-shadow:var(--a6-soft)!important; outline:0!important;}
+.bleed-media::before,.stack-media::before{display:none;}
+.bleed-media{margin:clamp(1.2rem,3.4vh,2.4rem) clamp(4.4rem,5.8vw,5.4rem) clamp(3.4rem,7.5vh,4.2rem) 0;}
+.bleed-media.cover img{inset:9px; width:calc(100% - 18px); height:calc(100% - 18px); border-radius:11px;}
+.bleed-media.contain{padding:clamp(.9rem,2vw,1.6rem);}
+.bleed-media.contain img,.stack-media img{background:transparent; box-shadow:none; padding:0; border-radius:9px;}
+.stack-media{margin:0 clamp(4.4rem,5.8vw,5.4rem) clamp(3.4rem,7.5vh,4.2rem); padding:clamp(.7rem,1.6vh,1.1rem);}
+.bleed-text,.stack-top,.slide-inner{padding-left:clamp(4.4rem,5.8vw,5.4rem);}
+.stack-top,.slide-inner{padding-right:clamp(4.4rem,5.8vw,5.4rem);}
+.bleed-media.a6-fig,.stack-media.a6-fig{padding:clamp(.7rem,1.5vh,1rem) clamp(.8rem,1.4vw,1.2rem); display:flex; align-items:center; justify-content:center;}
+.a6-fig > svg{width:100%; height:100%; display:block;}
+.a6-fig svg *{stroke-linecap:round; stroke-linejoin:round;}
+
+/* cards, pairs and stat boxes: warm paper, soft border, a band of section ink */
+.gcard,.pair,.stat-box,.deck .an-row{background:linear-gradient(180deg,#fffcf4,#fdf5e4)!important; border:var(--a6-frame)!important;
+  border-radius:16px!important; outline:0!important;}
+.gcard,.stat-box{box-shadow:inset 0 3px 0 color-mix(in srgb,var(--accent,#2e4a6b) 70%,transparent), 0 14px 30px -18px rgba(92,62,18,.42)!important;}
+.pair{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent,#2e4a6b) 70%,transparent), 0 10px 24px -18px rgba(92,62,18,.4)!important;}
+.deck .an-row{box-shadow:var(--a6-soft)!important;}
+.gcard-head,.pair-head{color:#2c2418; font-family:'Merriweather',serif; font-weight:900;}
+.gcard-desc,.pair-desc{color:#463d2e;}
+.stat-num{color:var(--accent,#2c2418); font-weight:900; font-variant-numeric:lining-nums; text-shadow:0 1px 0 rgba(255,250,236,.8);}
+.stat-label{color:#6e604a;}
+.bigquote{color:#2c2418;} .bigquote cite{color:#6e604a;}
+.ol-item{border-bottom:1px dotted rgba(150,110,40,.42)!important;}
+.ol-text{color:#2c2418;}
+.outline-grid .ol-item:nth-child(1) .ol-num{color:#2e4a6b;}
+.outline-grid .ol-item:nth-child(2) .ol-num{color:#4f6e3e;}
+.outline-grid .ol-item:nth-child(3) .ol-num{color:#6e4a63;}
+.outline-grid .ol-item:nth-child(4) .ol-num{color:#a47722;}
+.outline-grid .ol-item:nth-child(5) .ol-num{color:#9a5a2c;}
+.outline-grid .ol-item:nth-child(6) .ol-num{color:#9b3d4a;}
+.outline-grid .ol-item:nth-child(7) .ol-num{color:#3f6a68;}
+.outline-grid .ol-item:nth-child(8) .ol-num{color:#4f6e3e;}
+
+/* embeds (Our World in Data, the tools): a soft plate */
+.slide.embed{background:var(--a6-ground)!important;}
+.embed-head{background:transparent!important; border-bottom:0!important;}
+.embed-title{color:#2c2418; font-weight:900;}
+.embed-sub{font-family:'Merriweather',serif; font-style:italic; color:#6e604a;}
+.embed-wrap{border-radius:16px!important; border:var(--a6-frame)!important; box-shadow:var(--a6-soft)!important; background:#fffaf0!important; overflow:hidden;}
+.embed-frame{border-radius:11px!important;}
+.embed-open{border-radius:999px!important;}
+
+/* announcements, polls, guess */
+.deck .slide[data-type="announce"]{background:var(--a6-ground);}
+.deck .an-sub{font-family:'Merriweather',serif; font-style:italic;}
+.deck .an-num{background:transparent!important; color:var(--accent,#2e4a6b)!important; border:1.4px solid currentColor; font-family:'Merriweather',serif; font-weight:900;}
+.deck .an-due{border-radius:999px;}
+.guess-card,.poll-embed{border-radius:16px!important; border:var(--a6-frame)!important; box-shadow:var(--a6-soft)!important;
+  background:linear-gradient(180deg,#fffcf4,#fdf5e4)!important;}
+
+@media(max-width:820px){
+  .bleed-media{margin:0 1rem 1rem;} .bleed-text,.stack-top,.slide-inner{padding-left:1rem; padding-right:1rem;}
+  .stack-media{margin:0 1rem 3.4rem;}
+}
+
+/* ── Chapter 6 drawn figures (ch6_figs.py) ── */
+.a6 text{font-family:'Inter',sans-serif;}
+.a6 .t{font:italic 700 17px 'Merriweather',serif; fill:#2c2418;}
+.a6 .st{font:italic 400 12px 'Merriweather',serif; fill:#6e604a;}
+.a6 .k{font:700 10px 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; fill:#6e604a;}
+.a6 .ax{font:500 11px 'Inter',sans-serif; fill:#6e604a; font-variant-numeric:tabular-nums;}
+.a6 .lb{font:600 12px 'Inter',sans-serif; fill:#2c2418;}
+.a6 .lbi{font:italic 400 12px 'Merriweather',serif; fill:#463d2e;}
+.a6 .num{font:700 13px 'Merriweather',serif; fill:#2c2418; font-variant-numeric:lining-nums tabular-nums;}
+.a6 .big{font:900 26px 'Merriweather',serif; font-variant-numeric:lining-nums;}
+.a6 .src{font:400 9.5px 'Inter',sans-serif; fill:#8a7b60;}
+
 
 /* announcements / upcoming assignments */
 .slide[data-type="announce"]{background:linear-gradient(160deg,#f7faf8,#eaf1ed);}
@@ -1284,6 +1409,8 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   color:#fff; font-family:'Merriweather',serif; font-weight:800; font-size:clamp(.95rem,1.6vw,1.15rem);
   display:flex; align-items:center; justify-content:center;}
 .an-main{flex:1; min-width:0;}
+.an-name a{color:inherit; text-decoration:underline; text-decoration-color:var(--accent,currentColor); text-decoration-thickness:2px; text-underline-offset:3px;}
+.an-name a:hover{color:var(--accent,inherit);}
 .an-name{font-family:'Merriweather',serif; font-weight:700; color:var(--forest);
   font-size:clamp(1rem,1.75vw,1.3rem); line-height:1.25;}
 .an-detail{font-size:clamp(.78rem,1.25vw,.95rem); color:var(--muted); line-height:1.4; margin-top:.22rem;}
@@ -1372,6 +1499,24 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .at-close{margin-top:1rem; font-family:inherit; font-weight:700; color:var(--muted); background:#fff;
   border:1.5px solid var(--line); border-radius:11px; padding:.5rem 1.2rem; cursor:pointer;}
 .at-close:hover{border-color:var(--accent); color:var(--accent);}
+.at-codein{text-transform:uppercase; letter-spacing:.06em; font-weight:700;}
+.at-codein::placeholder{text-transform:none; letter-spacing:0; font-weight:400;}
+.at-hint{font-size:clamp(.7rem,1.1vw,.8rem); color:var(--muted); font-style:italic; margin-top:.3rem;}
+/* daily code on the ?host copy: small, top-right, on every slide; click for full screen */
+.at-codepill{position:fixed; top:.25rem; right:.6rem; z-index:60; display:flex; align-items:baseline; gap:.45rem;
+  padding:.16rem .75rem .2rem; border-radius:999px; border:1px solid rgba(42,46,51,.18); cursor:pointer;
+  background:rgba(251,249,244,.86); backdrop-filter:blur(3px); box-shadow:0 4px 12px -8px rgba(0,0,0,.35);
+  font-family:'Inter',system-ui,sans-serif; opacity:.9; transition:opacity .15s;}
+.at-codepill:hover{opacity:1;}
+.at-codepill span{font-size:.64rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#7a8189;}
+.at-codepill b{font-size:1.15rem; font-weight:900; letter-spacing:.06em; color:#22262b;}
+.at-codebig{position:fixed; inset:0; z-index:130; background:rgba(20,24,28,.88); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.8rem; color:#fff; text-align:center; cursor:pointer; padding:1rem;
+  font-family:'Inter',system-ui,sans-serif;}
+.at-codebig[hidden]{display:none;}
+.at-codebig span{font-size:clamp(.9rem,1.6vw,1.2rem); font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#b3c0c8;}
+.at-codebig b{font-size:clamp(3rem,11vw,9rem); font-weight:900; letter-spacing:.06em; line-height:1;}
+.at-codebig em{font-family:'Merriweather',serif; font-size:clamp(.85rem,1.4vw,1.05rem); color:#dcd5cb;}
 
 
 /* ── nested guess-a-number poll (guess_embed) ─────────────────────────────── */
@@ -1481,12 +1626,22 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .op-key i.sl{border-top:1.4px solid #e2cd92;}
 .op-key i.pv{width:10px; height:10px; border:.8px solid #c9c08a; border-radius:50%; background:#4d6a31;}
 .op-yr{font:italic 700 14px 'Merriweather',serif; fill:#fbe8bf; paint-order:stroke; stroke:rgba(11,17,21,.88); stroke-width:4px;}
+.op-key i.ha{border-top:2px solid #f3d38c;}
+.op-key i.lx{border-top:2px solid #e0789a;}
+.op-key i.or{border-top:1px solid #c9b8e8;}
+.op-key i.sk{width:12px; height:9px; border:1.4px solid #e4d6b8; background:linear-gradient(180deg,transparent 35%,rgba(240,183,102,.6) 35%);}
+.op-key i.fw{width:18px; height:5px; border:0; border-top:1px solid #f0b766; border-bottom:1px solid #f0b766;}
+.op-key i.vl{width:9px; height:11px; border:0; background:#f0b766; clip-path:polygon(0 0,100% 0,0 100%,100% 100%);}
+.op-key i.cl{width:14px; height:8px; border:1px solid #9aa6b8; border-radius:6px; background:#2a3142;}
+.op-flow{fill:none; stroke-dasharray:2 11; stroke-linecap:round; animation:opflow 1.4s linear infinite;}
+@keyframes opflow{to{stroke-dashoffset:-13;}}
+@media (prefers-reduced-motion: reduce){.op-flow{animation:none;}}
 .op-key i.cp{width:9px; height:9px; border:1.2px dashed #b39a6a; border-radius:50%;}
 </style><div class="op-capbox"><div class="op-pl">PLATE VI</div><div class="op-cap">The billions: each ring holds one billion people, so every ring has the same area. The first billion took all of human history; since 1974 another billion has arrived about every 12 years. Dashed: the UN&rsquo;s projected peak.</div><div class="op-key"><span><i class="ln"></i>People</span><span><i class="rg"></i>Each billion</span><span><i class="pk"></i>Projected peak</span></div></div>
   <div class="title-scrim"></div>
   <div class="title-content">
     <div class="chapter-kicker">Chapter 6</div>
-    <h1 class="mega">Human Population</h1>
+    <h1 class="mega">Human Population</h1><div class="pg-band" aria-hidden="true"><div class="pg-ticks"><span style="left:8.94%">peak 1963<br><b>2.3% a year</b></span><span style="left:49.34%">today</span></div><svg viewBox="0 0 151 1" preserveAspectRatio="none"><rect x="0" width="1.04" height="1" fill="#b15d39"/><rect x="1" width="1.04" height="1" fill="#b15c38"/><rect x="2" width="1.04" height="1" fill="#a64b32"/><rect x="3" width="1.04" height="1" fill="#a84d33"/><rect x="4" width="1.04" height="1" fill="#a24630"/><rect x="5" width="1.04" height="1" fill="#a14530"/><rect x="6" width="1.04" height="1" fill="#a34731"/><rect x="7" width="1.04" height="1" fill="#9d402e"/><rect x="8" width="1.04" height="1" fill="#a24630"/><rect x="9" width="1.04" height="1" fill="#b25d39"/><rect x="10" width="1.04" height="1" fill="#ba6b3e"/><rect x="11" width="1.04" height="1" fill="#b5633b"/><rect x="12" width="1.04" height="1" fill="#9a3e2c"/><rect x="13" width="1.04" height="1" fill="#8f3127"/><rect x="14" width="1.04" height="1" fill="#973a2b"/><rect x="15" width="1.04" height="1" fill="#9c3f2d"/><rect x="16" width="1.04" height="1" fill="#9f432f"/><rect x="17" width="1.04" height="1" fill="#a24630"/><rect x="18" width="1.04" height="1" fill="#9b3f2d"/><rect x="19" width="1.04" height="1" fill="#9e422e"/><rect x="20" width="1.04" height="1" fill="#9e422e"/><rect x="21" width="1.04" height="1" fill="#a34831"/><rect x="22" width="1.04" height="1" fill="#a34831"/><rect x="23" width="1.04" height="1" fill="#a64a32"/><rect x="24" width="1.04" height="1" fill="#a94f34"/><rect x="25" width="1.04" height="1" fill="#ad5636"/><rect x="26" width="1.04" height="1" fill="#af5937"/><rect x="27" width="1.04" height="1" fill="#b15c38"/><rect x="28" width="1.04" height="1" fill="#b15c38"/><rect x="29" width="1.04" height="1" fill="#ae5837"/><rect x="30" width="1.04" height="1" fill="#ae5736"/><rect x="31" width="1.04" height="1" fill="#ad5536"/><rect x="32" width="1.04" height="1" fill="#ab5135"/><rect x="33" width="1.04" height="1" fill="#af5837"/><rect x="34" width="1.04" height="1" fill="#ae5737"/><rect x="35" width="1.04" height="1" fill="#ae5737"/><rect x="36" width="1.04" height="1" fill="#ac5436"/><rect x="37" width="1.04" height="1" fill="#ac5335"/><rect x="38" width="1.04" height="1" fill="#ae5837"/><rect x="39" width="1.04" height="1" fill="#af5937"/><rect x="40" width="1.04" height="1" fill="#b05b38"/><rect x="41" width="1.04" height="1" fill="#b7673c"/><rect x="42" width="1.04" height="1" fill="#ba6d3e"/><rect x="43" width="1.04" height="1" fill="#bd7140"/><rect x="44" width="1.04" height="1" fill="#c07643"/><rect x="45" width="1.04" height="1" fill="#c07844"/><rect x="46" width="1.04" height="1" fill="#c27b45"/><rect x="47" width="1.04" height="1" fill="#c37e47"/><rect x="48" width="1.04" height="1" fill="#c48048"/><rect x="49" width="1.04" height="1" fill="#c58249"/><rect x="50" width="1.04" height="1" fill="#c58149"/><rect x="51" width="1.04" height="1" fill="#c6844a"/><rect x="52" width="1.04" height="1" fill="#c7864b"/><rect x="53" width="1.04" height="1" fill="#c8884c"/><rect x="54" width="1.04" height="1" fill="#c8884d"/><rect x="55" width="1.04" height="1" fill="#c9894d"/><rect x="56" width="1.04" height="1" fill="#c9894d"/><rect x="57" width="1.04" height="1" fill="#c8894d"/><rect x="58" width="1.04" height="1" fill="#c8884d"/><rect x="59" width="1.04" height="1" fill="#c8884d"/><rect x="60" width="1.04" height="1" fill="#c98a4d"/><rect x="61" width="1.04" height="1" fill="#ca8b4e"/><rect x="62" width="1.04" height="1" fill="#c98a4d"/><rect x="63" width="1.04" height="1" fill="#cb8d4f"/><rect x="64" width="1.04" height="1" fill="#cb8f50"/><rect x="65" width="1.04" height="1" fill="#cd9252"/><rect x="66" width="1.04" height="1" fill="#ce9453"/><rect x="67" width="1.04" height="1" fill="#d09756"/><rect x="68" width="1.04" height="1" fill="#d29d5b"/><rect x="69" width="1.04" height="1" fill="#d3a05f"/><rect x="70" width="1.04" height="1" fill="#d8ab6a"/><rect x="71" width="1.04" height="1" fill="#dcb473"/><rect x="72" width="1.04" height="1" fill="#d9ae6d"/><rect x="73" width="1.04" height="1" fill="#d9ae6d"/><rect x="74" width="1.04" height="1" fill="#d9af6e"/><rect x="75" width="1.04" height="1" fill="#dab170"/><rect x="76" width="1.04" height="1" fill="#dab271"/><rect x="77" width="1.04" height="1" fill="#dbb372"/><rect x="78" width="1.04" height="1" fill="#dcb574"/><rect x="79" width="1.04" height="1" fill="#dcb675"/><rect x="80" width="1.04" height="1" fill="#ddb877"/><rect x="81" width="1.04" height="1" fill="#ddb979"/><rect x="82" width="1.04" height="1" fill="#deba7a"/><rect x="83" width="1.04" height="1" fill="#dfbb7c"/><rect x="84" width="1.04" height="1" fill="#dfbd7e"/><rect x="85" width="1.04" height="1" fill="#e0be80"/><rect x="86" width="1.04" height="1" fill="#e0bf82"/><rect x="87" width="1.04" height="1" fill="#e1c084"/><rect x="88" width="1.04" height="1" fill="#e1c285"/><rect x="89" width="1.04" height="1" fill="#e2c387"/><rect x="90" width="1.04" height="1" fill="#e2c489"/><rect x="91" width="1.04" height="1" fill="#e3c58b"/><rect x="92" width="1.04" height="1" fill="#e3c78d"/><rect x="93" width="1.04" height="1" fill="#e4c88f"/><rect x="94" width="1.04" height="1" fill="#e5ca91"/><rect x="95" width="1.04" height="1" fill="#e5cb94"/><rect x="96" width="1.04" height="1" fill="#e6cd96"/><rect x="97" width="1.04" height="1" fill="#e7ce98"/><rect x="98" width="1.04" height="1" fill="#e7d09a"/><rect x="99" width="1.04" height="1" fill="#e8d19d"/><rect x="100" width="1.04" height="1" fill="#e9d39f"/><rect x="101" width="1.04" height="1" fill="#e9d4a2"/><rect x="102" width="1.04" height="1" fill="#ead6a4"/><rect x="103" width="1.04" height="1" fill="#ead7a6"/><rect x="104" width="1.04" height="1" fill="#ebd8a8"/><rect x="105" width="1.04" height="1" fill="#ebd9aa"/><rect x="106" width="1.04" height="1" fill="#ecd9ac"/><rect x="107" width="1.04" height="1" fill="#ecdaae"/><rect x="108" width="1.04" height="1" fill="#ecdbaf"/><rect x="109" width="1.04" height="1" fill="#eddbb1"/><rect x="110" width="1.04" height="1" fill="#eddcb2"/><rect x="111" width="1.04" height="1" fill="#edddb4"/><rect x="112" width="1.04" height="1" fill="#eeddb5"/><rect x="113" width="1.04" height="1" fill="#eedeb6"/><rect x="114" width="1.04" height="1" fill="#eedeb7"/><rect x="115" width="1.04" height="1" fill="#eedfb9"/><rect x="116" width="1.04" height="1" fill="#efdfba"/><rect x="117" width="1.04" height="1" fill="#efe0bb"/><rect x="118" width="1.04" height="1" fill="#efe0bc"/><rect x="119" width="1.04" height="1" fill="#efe1bd"/><rect x="120" width="1.04" height="1" fill="#f0e1be"/><rect x="121" width="1.04" height="1" fill="#f0e2c0"/><rect x="122" width="1.04" height="1" fill="#f0e2c1"/><rect x="123" width="1.04" height="1" fill="#f0e3c2"/><rect x="124" width="1.04" height="1" fill="#f1e3c3"/><rect x="125" width="1.04" height="1" fill="#f1e4c5"/><rect x="126" width="1.04" height="1" fill="#f1e4c6"/><rect x="127" width="1.04" height="1" fill="#f1e5c7"/><rect x="128" width="1.04" height="1" fill="#f2e5c8"/><rect x="129" width="1.04" height="1" fill="#f2e6ca"/><rect x="130" width="1.04" height="1" fill="#f2e6cb"/><rect x="131" width="1.04" height="1" fill="#f2e7cc"/><rect x="132" width="1.04" height="1" fill="#f3e7cd"/><rect x="133" width="1.04" height="1" fill="#f3e8ce"/><rect x="134" width="1.04" height="1" fill="#e5e1d6"/><rect x="135" width="1.04" height="1" fill="#e3e0d5"/><rect x="136" width="1.04" height="1" fill="#e1ded4"/><rect x="137" width="1.04" height="1" fill="#dfddd3"/><rect x="138" width="1.04" height="1" fill="#dddcd3"/><rect x="139" width="1.04" height="1" fill="#dbdad2"/><rect x="140" width="1.04" height="1" fill="#dad9d1"/><rect x="141" width="1.04" height="1" fill="#d8d8d1"/><rect x="142" width="1.04" height="1" fill="#d6d7d0"/><rect x="143" width="1.04" height="1" fill="#d4d6cf"/><rect x="144" width="1.04" height="1" fill="#d3d4cf"/><rect x="145" width="1.04" height="1" fill="#d1d3ce"/><rect x="146" width="1.04" height="1" fill="#cfd2cd"/><rect x="147" width="1.04" height="1" fill="#cdd0cd"/><rect x="148" width="1.04" height="1" fill="#cbcfcc"/><rect x="149" width="1.04" height="1" fill="#cacecb"/><rect x="150" width="1.04" height="1" fill="#c8cdcb"/><rect x="74" width="77" height="1" fill="url(#pgh)" opacity=".55"/><defs><pattern id="pgh" width="1.6" height="1" patternUnits="userSpaceOnUse"><rect width=".35" height="1" fill="#fff"/></pattern></defs></svg><div class="pg-cap"><span>1950</span><span>World population growth rate, one stripe per year: estimates to 2023, UN medium projection after (UN World Population Prospects 2024, via Our World in Data)</span><span>2100</span></div></div>
   </div>
   <div class="footer light">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
@@ -1497,7 +1652,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     <div class="outline-grid"><div class="ol-item"><span class="ol-num">6.1</span><span class="ol-text">What Is the History of Human Population Change?</span></div><div class="ol-item"><span class="ol-num">6.2</span><span class="ol-text">What Has Driven Recent Population Growth?</span></div><div class="ol-item"><span class="ol-num">6.3</span><span class="ol-text">How Have Societies Attempted to Control Population?</span></div><div class="ol-item"><span class="ol-num">6.4</span><span class="ol-text">How Is Global Population Changing?</span></div><div class="ol-item"><span class="ol-num">6.5</span><span class="ol-text">What Factors Facilitate a Demographic Transition?</span></div><div class="ol-item"><span class="ol-num">6.6</span><span class="ol-text">How Does Empowering Women Change Populations?</span></div><div class="ol-item"><span class="ol-num">6.7</span><span class="ol-text">How Is Population Connected to Consumption?</span></div></div>
   </div>
 </section>
-<section class="slide" data-type="announce" style="--accent:#2D6A4F" data-at-id="ch6-attendance" data-at-chapter="SOS 110 — Chapter 6: Human Population">
+<section class="slide" data-type="announce" style="--accent:#2e4a6b" data-at-id="ch6-attendance" data-at-chapter="SOS 110 · Chapter 6: Human Population">
   <div class="slide-inner col">
     <div class="an-head">
       <div class="eyebrow">Announcements</div>
@@ -1521,27 +1676,27 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   });
 })();
 </script>
-<section class="slide" data-type="content" style="--accent:#2D6A4F">
+<section class="slide" data-type="content" style="--accent:#2e4a6b">
   <div class="slide-inner col">
     <div class="col-text">
 <div class="eyebrow">Introduction</div>
-<h2 class="heading">8 Billion — and Counting</h2>
-<p class="lead">More people are alive today than at any point in human history — and within a single lifetime the curve has bent sharply upward.</p>
+<h2 class="heading">8 Billion and Counting</h2>
+<p class="lead">More people are alive today than at any point in human history, and within a single lifetime the curve has bent sharply upward.</p>
 <div class="stat-row"><div class="stat-box"><div class="stat-num">33%</div><div class="stat-lbl">more people on Earth than if you were born in 1995</div></div><div class="stat-box"><div class="stat-num">2×</div><div class="stat-lbl">global population doubled within one lifetime (born before 1970)</div></div><div class="stat-box"><div class="stat-num">4+ Earths</div><div class="stat-lbl">needed if all 8 billion consumed at the average US level</div></div></div>
     </div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#2D6A4F">
+<section class="slide" data-type="content" style="--accent:#2e4a6b">
   <div class="dis-root"><div class="dis-word">Disclaimer</div></div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide embed" data-type="embed" style="--accent:#1C7293">
+<section class="slide embed" data-type="embed" style="--accent:#2e4a6b">
   <div class="embed-head">
     <div class="embed-head-text">
       <div class="eyebrow">6.1 · History of Human Population Change</div>
       <h2 class="embed-title">World Population Over Time, 300–2023</h2>
-      <div class="embed-sub">Our World in Data — HYDE (2023), Gapminder, UN World Population Prospects (2024)</div>
+      <div class="embed-sub">Our World in Data: HYDE (2023), Gapminder, UN World Population Prospects (2024)</div>
     </div>
     <a class="embed-open" href="https://ourworldindata.org/population-growth" target="_blank" rel="noopener">Our World in Data ↗</a>
   </div>
@@ -1549,24 +1704,24 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     <iframe class="embed-frame" data-src="https://ourworldindata.org/grapher/population?tab=map&time=300..2023" title="World Population Over Time, 300–2023" loading="lazy" allow="web-share; clipboard-write"></iframe>
   </div>
 </section>
-<section class="slide" data-type="content" style="--accent:#1C7293">
+<section class="slide" data-type="content" style="--accent:#2e4a6b">
   <div class="bleed-grid">
     <div class="bleed-text">
       <div class="eyebrow">6.1 &middot; History of Human Population Change</div>
       <h2 class="heading">Population Predictions</h2>
-      <p class="lead">10,000 years ago, only 2&ndash;3 million people lived on Earth, and population stayed stable for millennia &mdash; until agriculture changed everything, enabling rapid expansion.</p>
+      <p class="lead">10,000 years ago, only 2&ndash;3 million people lived on Earth, and population stayed stable for millennia. Then agriculture changed everything, enabling rapid expansion.</p>
       <ul class="bullets">
         <li><strong>Malthus (1798):</strong> warned that food production couldn't keep pace with population growth.</li>
-        <li><strong>Thomas Vogt (1948):</strong> predicted humans had already met Earth's carrying capacity, and that 75% of humans would be wiped out once population reached 3 billion.</li>
+        <li><strong>William Vogt (1948):</strong> predicted humans had already met Earth's carrying capacity, and that 75% of humans would be wiped out once population reached 3 billion.</li>
         <li><strong>Paul Ehrlich (1968):</strong> predicted a population collapse by the 1980s.</li>
       </ul>
-      <div class="guess-embed" data-guess-id="ch6-pop-2100" data-ge-unit="billion" data-ge-dec="1" data-ge-max="100" hidden><div class="ge-launch" data-ge-launch hidden><span class="ge-launch-txt">Live class poll</span><button class="ge-btn" type="button" data-ge-open>Open the poll</button></div><div class="ge-body" data-ge-body hidden><div class="ge-prompt">Your turn — make a prediction</div><div class="ge-context">Earth passed <strong>8 billion</strong> people in 2022.</div><div class="ge-q">How many people do you think will be on Earth in 2100?</div><div class="ge-student" data-ge-student><form class="ge-form" data-ge-form><input class="ge-input" data-ge-input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 10.5" aria-label="How many people do you think will be on Earth in 2100?"><span class="ge-unit">billion</span><button class="ge-submit" type="submit" data-ge-submit>Lock in my guess</button></form></div><div class="ge-result" data-ge-result hidden><div class="ge-avgwrap"><div class="ge-avg-lbl">Class average</div><div class="ge-avg" data-ge-avg>&mdash;</div></div><div class="ge-histwrap"><div class="ge-hist" data-ge-hist></div></div><div class="ge-stats" data-ge-stats></div><div class="ge-answer" data-ge-answer hidden><strong>UN projection:</strong> population peaks near <strong>10.3 billion</strong> in the mid-2080s and is about <strong>10.2 billion</strong> in 2100 (UN World Population Prospects, 2024).</div></div><div class="ge-foot"><span class="ge-total"><strong data-ge-total>0</strong> guesses</span><span class="ge-hint" data-ge-hint></span><button class="ge-btn" type="button" data-ge-reveal hidden>Release results</button><button class="ge-btn ghost" type="button" data-ge-close hidden>Close poll</button><button class="ge-btn ghost" type="button" data-ge-reset hidden>Reset</button></div></div></div>
+      <div class="guess-embed" data-guess-id="ch6-pop-2100" data-ge-unit="billion" data-ge-dec="1" data-ge-max="100" hidden><div class="ge-launch" data-ge-launch hidden><span class="ge-launch-txt">Live class poll</span><button class="ge-btn" type="button" data-ge-open>Open the poll</button></div><div class="ge-body" data-ge-body hidden><div class="ge-prompt">Your turn: make a prediction</div><div class="ge-context">Earth passed <strong>8 billion</strong> people in 2022.</div><div class="ge-q">How many people do you think will be on Earth in 2100?</div><div class="ge-student" data-ge-student><form class="ge-form" data-ge-form><input class="ge-input" data-ge-input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 10.5" aria-label="How many people do you think will be on Earth in 2100?"><span class="ge-unit">billion</span><button class="ge-submit" type="submit" data-ge-submit>Lock in my guess</button></form></div><div class="ge-result" data-ge-result hidden><div class="ge-avgwrap"><div class="ge-avg-lbl">Class average</div><div class="ge-avg" data-ge-avg>&mdash;</div></div><div class="ge-histwrap"><div class="ge-hist" data-ge-hist></div></div><div class="ge-stats" data-ge-stats></div><div class="ge-answer" data-ge-answer hidden><strong>UN projection:</strong> population peaks near <strong>10.3 billion</strong> in the mid-2080s and is about <strong>10.2 billion</strong> in 2100 (UN World Population Prospects, 2024).</div></div><div class="ge-foot"><span class="ge-total"><strong data-ge-total>0</strong> guesses</span><span class="ge-hint" data-ge-hint></span><button class="ge-btn" type="button" data-ge-reveal hidden>Release results</button><button class="ge-btn ghost" type="button" data-ge-close hidden>Close poll</button><button class="ge-btn ghost" type="button" data-ge-reset hidden>Reset</button></div></div></div>
     </div>
-    <div class="bleed-media contain"><img data-src="media/image3.jpg" alt=""></div>
+    <div class="bleed-media contain a6-fig"><svg class="a6" viewBox="0 0 560 660" role="img" aria-label="Malthus geometric versus arithmetic growth, and world population after three predictions of collapse" preserveAspectRatio="xMidYMid meet"><text x="24.0" y="30.0" class="t" text-anchor="start">Malthus&#8217;s two ratios, 1798</text><text x="24.0" y="48.0" class="st" text-anchor="start">each step is one generation, about 25 years</text><path d="M58 262.0 H498" stroke="#6e604a" stroke-width=".8" stroke-dasharray=""/><text x="50.0" y="266.0" class="ax" text-anchor="end">0</text><path d="M58 219.0 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="223.0" class="ax" text-anchor="end">8</text><path d="M58 176.0 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="180.0" class="ax" text-anchor="end">16</text><path d="M58 133.0 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="137.0" class="ax" text-anchor="end">24</text><path d="M58 90.0 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="94.0" class="ax" text-anchor="end">32</text><path d="M58.0 256.6 C72.7 255.7 116.7 253.9 146.0 251.2 C175.3 248.6 204.7 245.9 234.0 240.5 C263.3 235.1 292.7 229.8 322.0 219.0 C351.3 208.2 380.7 197.5 410.0 176.0 C439.3 154.5 483.3 104.3 498.0 90.0 L498.0 229.8 L410.0 235.1 L322.0 240.5 L234.0 245.9 L146.0 251.2 L58.0 256.6 Z" fill="#a43a2a" opacity=".13"/><path d="M58.0 256.6 C72.7 255.7 116.7 253.9 146.0 251.2 C175.3 248.6 204.7 245.9 234.0 240.5 C263.3 235.1 292.7 229.8 322.0 219.0 C351.3 208.2 380.7 197.5 410.0 176.0 C439.3 154.5 483.3 104.3 498.0 90.0" fill="none" stroke="#a43a2a" stroke-width="2.6"/><path d="M58.0 256.6 L146.0 251.2 L234.0 245.9 L322.0 240.5 L410.0 235.1 L498.0 229.8" fill="none" stroke="#a47722" stroke-width="2.6"/><circle cx="58.0" cy="256.6" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="58.0" cy="256.6" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="58.0" y="280.0" class="ax" text-anchor="middle">0</text><circle cx="146.0" cy="251.2" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="146.0" cy="251.2" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="146.0" y="280.0" class="ax" text-anchor="middle">1</text><circle cx="234.0" cy="240.5" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="234.0" cy="245.9" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="234.0" y="280.0" class="ax" text-anchor="middle">2</text><circle cx="322.0" cy="219.0" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="322.0" cy="240.5" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="322.0" y="280.0" class="ax" text-anchor="middle">3</text><circle cx="410.0" cy="176.0" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="410.0" cy="235.1" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="410.0" y="280.0" class="ax" text-anchor="middle">4</text><circle cx="498.0" cy="90.0" r="4" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.6"/><circle cx="498.0" cy="229.8" r="4" fill="#fffaf0" stroke="#a47722" stroke-width="1.6"/><text x="498.0" y="280.0" class="ax" text-anchor="middle">5</text><text x="278.0" y="296.0" class="k" text-anchor="middle">generations</text><text x="488.0" y="94.0" class="lb" text-anchor="end" style="fill:#a43a2a">people  1, 2, 4, 8, 16, 32</text><text x="498.0" y="251.8" class="lb" text-anchor="end" style="fill:#a47722">food  1, 2, 3, 4, 5, 6</text><text x="432.0" y="205.6" class="lbi" text-anchor="middle">the gap he</text><text x="432.0" y="219.6" class="lbi" text-anchor="middle">called misery</text><path d="M24 318 H536" stroke="#6e604a" stroke-width=".9" stroke-dasharray="1 5"/><text x="24.0" y="348.0" class="t" text-anchor="start">What happened instead</text><text x="24.0" y="366.0" class="st" text-anchor="start">world population, billions</text><path d="M58 594.0 H498" stroke="#6e604a" stroke-width=".8" stroke-dasharray=""/><text x="50.0" y="598.0" class="ax" text-anchor="end">0</text><path d="M58 549.6 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="553.6" class="ax" text-anchor="end">2</text><path d="M58 505.1 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="509.1" class="ax" text-anchor="end">4</text><path d="M58 460.7 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="464.7" class="ax" text-anchor="end">6</text><path d="M58 416.2 H498" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="50.0" y="420.2" class="ax" text-anchor="end">8</text><text x="76.3" y="612.0" class="ax" text-anchor="middle">1800</text><text x="168.0" y="612.0" class="ax" text-anchor="middle">1850</text><text x="259.7" y="612.0" class="ax" text-anchor="middle">1900</text><text x="351.3" y="612.0" class="ax" text-anchor="middle">1950</text><text x="443.0" y="612.0" class="ax" text-anchor="middle">2000</text><path d="M76.3 572.2 C91.6 571.2 137.4 568.5 168.0 566.0 C198.6 563.5 236.1 560.1 259.7 557.3 C283.2 554.6 293.9 552.7 309.2 549.6 C324.4 546.4 341.2 542.2 351.3 538.4 C361.4 534.7 364.2 530.8 369.7 526.9 C375.2 523.0 380.1 518.7 384.3 515.1 C388.6 511.5 389.5 510.5 395.3 505.1 C401.1 499.7 411.5 490.3 419.2 482.9 C426.8 475.5 433.8 468.1 441.2 460.7 C448.5 453.3 456.1 445.9 463.2 438.4 C470.2 431.0 479.1 420.7 483.3 416.2 C487.6 411.8 487.9 412.5 488.8 411.8 L488.8 594 L76.3 594 Z" fill="#2e4a6b" opacity=".10"/><path d="M76.3 572.2 C91.6 571.2 137.4 568.5 168.0 566.0 C198.6 563.5 236.1 560.1 259.7 557.3 C283.2 554.6 293.9 552.7 309.2 549.6 C324.4 546.4 341.2 542.2 351.3 538.4 C361.4 534.7 364.2 530.8 369.7 526.9 C375.2 523.0 380.1 518.7 384.3 515.1 C388.6 511.5 389.5 510.5 395.3 505.1 C401.1 499.7 411.5 490.3 419.2 482.9 C426.8 475.5 433.8 468.1 441.2 460.7 C448.5 453.3 456.1 445.9 463.2 438.4 C470.2 431.0 479.1 420.7 483.3 416.2 C487.6 411.8 487.9 412.5 488.8 411.8" fill="none" stroke="#2e4a6b" stroke-width="2.8"/><path d="M72.7 567.9 V531.3" stroke="#a43a2a" stroke-width="1"/><circle cx="72.7" cy="572.9" r="4.5" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.8"/><text x="78.7" y="517.3" class="lbi" text-anchor="start">food will run short</text><text x="78.7" y="531.3" class="lb" text-anchor="start" style="fill:#a43a2a">Malthus, 1798</text><path d="M347.7 534.1 V498.0" stroke="#a43a2a" stroke-width="1"/><circle cx="347.7" cy="539.1" r="4.5" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.8"/><text x="341.7" y="484.0" class="lbi" text-anchor="end">carrying capacity reached</text><text x="341.7" y="498.0" class="lb" text-anchor="end" style="fill:#a43a2a">Vogt, 1948</text><path d="M384.3 510.1 V460.2" stroke="#a43a2a" stroke-width="1"/><circle cx="384.3" cy="515.1" r="4.5" fill="#fffaf0" stroke="#a43a2a" stroke-width="1.8"/><text x="378.3" y="446.2" class="lbi" text-anchor="end">famine and collapse by the 1980s</text><text x="378.3" y="460.2" class="lb" text-anchor="end" style="fill:#a43a2a">Ehrlich, 1968</text><circle cx="488.8" cy="411.8" r="5" fill="#2e4a6b"/><path d="M258.0 402.9 H480.8" stroke="#2e4a6b" stroke-width=".9" stroke-dasharray="2 3"/><text x="62.0" y="406.9" class="lb" text-anchor="start">8.2 billion in 2025,</text><text x="62.0" y="421.9" class="lbi" text-anchor="start">with about a third more food</text><text x="62.0" y="435.9" class="lbi" text-anchor="start">per person than in 1961</text><text x="24.0" y="638.0" class="src" text-anchor="start">Malthus, An Essay on the Principle of Population (1798). Population: HYDE and UN WPP 2024, via Our World in Data.</text><text x="24.0" y="651.0" class="src" text-anchor="start">Food supply: FAO food balance sheets, about 2,200 kcal per person a day in 1961 and 2,950 in 2021.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#1C7293">
+<section class="slide" data-type="content" style="--accent:#2e4a6b">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.1 · Historical Population Crashes</div>
@@ -1577,19 +1732,19 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#2D6A4F">
+<section class="slide" data-type="content" style="--accent:#4f6e3e">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.2 · What Has Driven Recent Population Growth?</div>
 <h2 class="heading">TFR, Death Rates, and Carrying Capacity</h2>
-<div class="stat-row"><div class="stat-box"><div class="stat-num">0.2 ha</div><div class="stat-lbl">land to support each person today — less than half a football field</div></div></div>
+<div class="stat-row"><div class="stat-box"><div class="stat-num">0.2 ha</div><div class="stat-lbl">land to support each person today, less than half a football field</div></div></div>
 <ul class="bullets"><li><strong>Total Fertility Rate (TFR):</strong> average number of children a woman would have over her lifetime. A TFR of 2.1 = replacement fertility (population neither grows nor declines).</li><li><strong>Crude death rate:</strong> deaths per 1,000 people per year.</li><li><strong>Carrying capacity:</strong> the maximum population a habitat can sustainably support.</li><li><u>Population growth occurs when the birth rate exceeds the death rate.</u></li></ul>
     </div>
     <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image5.jpg" alt=""></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#2D6A4F">
+<section class="slide" data-type="content" style="--accent:#4f6e3e">
   <div class="stack-grid">
     <div class="stack-top">
       <div class="stack-head">
@@ -1597,37 +1752,37 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 <h2 class="heading">Carrying Capacity and Its Costs</h2>
       </div>
       <div class="stack-body">
-<p class="lead">Humans have raised Earth's carrying capacity for our species through technology — but those gains carry costs: water and air pollution, climate change, and biodiversity loss.</p>
+<p class="lead">Humans have raised Earth's carrying capacity for our species through technology, but those gains carry costs: water and air pollution, climate change, and biodiversity loss.</p>
 <ul class="bullets"><li>Carrying capacity is the maximum population an environment can support sustainably.</li><li>The key question is not how many people Earth can support, but at what level of environmental impact.</li></ul>
       </div>
     </div>
-    <div class="stack-media contain"><img loading="lazy" decoding="async" data-src="media/image6.jpg" alt=""></div>
+    <div class="stack-media contain a6-fig"><svg class="a6" viewBox="0 0 836 300" role="img" aria-label="Land per person by country drawn as proportional squares against 1.7 hectares available" preserveAspectRatio="xMidYMid meet"><text x="22.0" y="30.0" class="t" text-anchor="start">How much land will each new child use?</text><text x="22.0" y="49.0" class="st" text-anchor="start">each square&#8217;s area is the land one person uses, in hectares</text><rect x="574" y="20" width="20" height="20" rx="3" fill="none" stroke="#2c2418" stroke-width="1.4" stroke-dasharray="4 3"/><text x="602.0" y="30.0" class="lb" text-anchor="start">1.7 ha: land available</text><text x="602.0" y="45.0" class="lbi" text-anchor="start">per person worldwide</text><path d="M14 222 H822" stroke="#6e604a" stroke-width="1"/><clipPath id="cl0"><rect x="32.8" y="201.1" width="20.9" height="20.9" rx="5"/></clipPath><rect x="32.8" y="201.1" width="20.9" height="20.9" rx="5" fill="#4f6e3e" fill-opacity=".14"/><g clip-path="url(#cl0)" stroke="#4f6e3e" stroke-width=".7" opacity=".35"><path d="M11.9 222 l20.9 -20.9"/><path d="M17.9 222 l20.9 -20.9"/><path d="M23.9 222 l20.9 -20.9"/><path d="M29.9 222 l20.9 -20.9"/><path d="M35.9 222 l20.9 -20.9"/><path d="M41.9 222 l20.9 -20.9"/><path d="M47.9 222 l20.9 -20.9"/><path d="M53.9 222 l20.9 -20.9"/></g><rect x="32.8" y="201.1" width="20.9" height="20.9" rx="5" fill="none" stroke="#4f6e3e" stroke-width="1.5"/><rect x="32.8" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="43.2" y="241.0" class="lb" text-anchor="middle">Eritrea</text><text x="43.2" y="257.0" class="num" text-anchor="middle" style="fill:#4f6e3e">0.4 ha</text><clipPath id="cl1"><rect x="104.2" y="192.5" width="29.5" height="29.5" rx="5"/></clipPath><rect x="104.2" y="192.5" width="29.5" height="29.5" rx="5" fill="#4f6e3e" fill-opacity=".14"/><g clip-path="url(#cl1)" stroke="#4f6e3e" stroke-width=".7" opacity=".35"><path d="M74.7 222 l29.5 -29.5"/><path d="M80.7 222 l29.5 -29.5"/><path d="M86.7 222 l29.5 -29.5"/><path d="M92.7 222 l29.5 -29.5"/><path d="M98.7 222 l29.5 -29.5"/><path d="M104.7 222 l29.5 -29.5"/><path d="M110.7 222 l29.5 -29.5"/><path d="M116.7 222 l29.5 -29.5"/><path d="M122.7 222 l29.5 -29.5"/><path d="M128.7 222 l29.5 -29.5"/><path d="M134.7 222 l29.5 -29.5"/></g><rect x="104.2" y="192.5" width="29.5" height="29.5" rx="5" fill="none" stroke="#4f6e3e" stroke-width="1.5"/><rect x="104.2" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="119.0" y="241.0" class="lb" text-anchor="middle">Afghanistan</text><text x="119.0" y="257.0" class="num" text-anchor="middle" style="fill:#4f6e3e">0.8 ha</text><clipPath id="cl2"><rect x="181.1" y="187.4" width="34.6" height="34.6" rx="5"/></clipPath><rect x="181.1" y="187.4" width="34.6" height="34.6" rx="5" fill="#4f6e3e" fill-opacity=".14"/><g clip-path="url(#cl2)" stroke="#4f6e3e" stroke-width=".7" opacity=".35"><path d="M146.5 222 l34.6 -34.6"/><path d="M152.5 222 l34.6 -34.6"/><path d="M158.5 222 l34.6 -34.6"/><path d="M164.5 222 l34.6 -34.6"/><path d="M170.5 222 l34.6 -34.6"/><path d="M176.5 222 l34.6 -34.6"/><path d="M182.5 222 l34.6 -34.6"/><path d="M188.5 222 l34.6 -34.6"/><path d="M194.5 222 l34.6 -34.6"/><path d="M200.5 222 l34.6 -34.6"/><path d="M206.5 222 l34.6 -34.6"/><path d="M212.5 222 l34.6 -34.6"/><path d="M218.5 222 l34.6 -34.6"/></g><rect x="181.1" y="187.4" width="34.6" height="34.6" rx="5" fill="none" stroke="#4f6e3e" stroke-width="1.5"/><rect x="181.1" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="198.4" y="241.0" class="lb" text-anchor="middle">Ethiopia</text><text x="198.4" y="257.0" class="num" text-anchor="middle" style="fill:#4f6e3e">1.1 ha</text><clipPath id="cl3"><rect x="238.2" y="177.7" width="44.3" height="44.3" rx="5"/></clipPath><rect x="238.2" y="177.7" width="44.3" height="44.3" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl3)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M193.9 222 l44.3 -44.3"/><path d="M199.9 222 l44.3 -44.3"/><path d="M205.9 222 l44.3 -44.3"/><path d="M211.9 222 l44.3 -44.3"/><path d="M217.9 222 l44.3 -44.3"/><path d="M223.9 222 l44.3 -44.3"/><path d="M229.9 222 l44.3 -44.3"/><path d="M235.9 222 l44.3 -44.3"/><path d="M241.9 222 l44.3 -44.3"/><path d="M247.9 222 l44.3 -44.3"/><path d="M253.9 222 l44.3 -44.3"/><path d="M259.9 222 l44.3 -44.3"/><path d="M265.9 222 l44.3 -44.3"/><path d="M271.9 222 l44.3 -44.3"/><path d="M277.9 222 l44.3 -44.3"/><path d="M283.9 222 l44.3 -44.3"/></g><rect x="238.2" y="177.7" width="44.3" height="44.3" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="238.2" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="260.3" y="241.0" class="lb" text-anchor="middle">Laos</text><text x="260.3" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">1.8 ha</text><clipPath id="cl4"><rect x="307.3" y="149.0" width="73.0" height="73.0" rx="5"/></clipPath><rect x="307.3" y="149.0" width="73.0" height="73.0" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl4)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M234.3 222 l73.0 -73.0"/><path d="M240.3 222 l73.0 -73.0"/><path d="M246.3 222 l73.0 -73.0"/><path d="M252.3 222 l73.0 -73.0"/><path d="M258.3 222 l73.0 -73.0"/><path d="M264.3 222 l73.0 -73.0"/><path d="M270.3 222 l73.0 -73.0"/><path d="M276.3 222 l73.0 -73.0"/><path d="M282.3 222 l73.0 -73.0"/><path d="M288.3 222 l73.0 -73.0"/><path d="M294.3 222 l73.0 -73.0"/><path d="M300.3 222 l73.0 -73.0"/><path d="M306.3 222 l73.0 -73.0"/><path d="M312.3 222 l73.0 -73.0"/><path d="M318.3 222 l73.0 -73.0"/><path d="M324.3 222 l73.0 -73.0"/><path d="M330.3 222 l73.0 -73.0"/><path d="M336.3 222 l73.0 -73.0"/><path d="M342.3 222 l73.0 -73.0"/><path d="M348.3 222 l73.0 -73.0"/><path d="M354.3 222 l73.0 -73.0"/><path d="M360.3 222 l73.0 -73.0"/><path d="M366.3 222 l73.0 -73.0"/><path d="M372.3 222 l73.0 -73.0"/><path d="M378.3 222 l73.0 -73.0"/><path d="M384.3 222 l73.0 -73.0"/></g><rect x="307.3" y="149.0" width="73.0" height="73.0" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="307.3" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="343.9" y="241.0" class="lb" text-anchor="middle">United Kingdom</text><text x="343.9" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">4.9 ha</text><clipPath id="cl5"><rect x="405.3" y="140.5" width="81.5" height="81.5" rx="5"/></clipPath><rect x="405.3" y="140.5" width="81.5" height="81.5" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl5)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M323.8 222 l81.5 -81.5"/><path d="M329.8 222 l81.5 -81.5"/><path d="M335.8 222 l81.5 -81.5"/><path d="M341.8 222 l81.5 -81.5"/><path d="M347.8 222 l81.5 -81.5"/><path d="M353.8 222 l81.5 -81.5"/><path d="M359.8 222 l81.5 -81.5"/><path d="M365.8 222 l81.5 -81.5"/><path d="M371.8 222 l81.5 -81.5"/><path d="M377.8 222 l81.5 -81.5"/><path d="M383.8 222 l81.5 -81.5"/><path d="M389.8 222 l81.5 -81.5"/><path d="M395.8 222 l81.5 -81.5"/><path d="M401.8 222 l81.5 -81.5"/><path d="M407.8 222 l81.5 -81.5"/><path d="M413.8 222 l81.5 -81.5"/><path d="M419.8 222 l81.5 -81.5"/><path d="M425.8 222 l81.5 -81.5"/><path d="M431.8 222 l81.5 -81.5"/><path d="M437.8 222 l81.5 -81.5"/><path d="M443.8 222 l81.5 -81.5"/><path d="M449.8 222 l81.5 -81.5"/><path d="M455.8 222 l81.5 -81.5"/><path d="M461.8 222 l81.5 -81.5"/><path d="M467.8 222 l81.5 -81.5"/><path d="M473.8 222 l81.5 -81.5"/><path d="M479.8 222 l81.5 -81.5"/><path d="M485.8 222 l81.5 -81.5"/><path d="M491.8 222 l81.5 -81.5"/></g><rect x="405.3" y="140.5" width="81.5" height="81.5" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="405.3" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="446.0" y="241.0" class="lb" text-anchor="middle">Austria</text><text x="446.0" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">6.1 ha</text><clipPath id="cl6"><rect x="497.8" y="132.8" width="89.2" height="89.2" rx="5"/></clipPath><rect x="497.8" y="132.8" width="89.2" height="89.2" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl6)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M408.6 222 l89.2 -89.2"/><path d="M414.6 222 l89.2 -89.2"/><path d="M420.6 222 l89.2 -89.2"/><path d="M426.6 222 l89.2 -89.2"/><path d="M432.6 222 l89.2 -89.2"/><path d="M438.6 222 l89.2 -89.2"/><path d="M444.6 222 l89.2 -89.2"/><path d="M450.6 222 l89.2 -89.2"/><path d="M456.6 222 l89.2 -89.2"/><path d="M462.6 222 l89.2 -89.2"/><path d="M468.6 222 l89.2 -89.2"/><path d="M474.6 222 l89.2 -89.2"/><path d="M480.6 222 l89.2 -89.2"/><path d="M486.6 222 l89.2 -89.2"/><path d="M492.6 222 l89.2 -89.2"/><path d="M498.6 222 l89.2 -89.2"/><path d="M504.6 222 l89.2 -89.2"/><path d="M510.6 222 l89.2 -89.2"/><path d="M516.6 222 l89.2 -89.2"/><path d="M522.6 222 l89.2 -89.2"/><path d="M528.6 222 l89.2 -89.2"/><path d="M534.6 222 l89.2 -89.2"/><path d="M540.6 222 l89.2 -89.2"/><path d="M546.6 222 l89.2 -89.2"/><path d="M552.6 222 l89.2 -89.2"/><path d="M558.6 222 l89.2 -89.2"/><path d="M564.6 222 l89.2 -89.2"/><path d="M570.6 222 l89.2 -89.2"/><path d="M576.6 222 l89.2 -89.2"/><path d="M582.6 222 l89.2 -89.2"/><path d="M588.6 222 l89.2 -89.2"/></g><rect x="497.8" y="132.8" width="89.2" height="89.2" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="497.8" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="542.4" y="241.0" class="lb" text-anchor="middle">Sweden</text><text x="542.4" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">7.3 ha</text><clipPath id="cl7"><rect x="597.9" y="126.9" width="95.1" height="95.1" rx="5"/></clipPath><rect x="597.9" y="126.9" width="95.1" height="95.1" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl7)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M502.9 222 l95.1 -95.1"/><path d="M508.9 222 l95.1 -95.1"/><path d="M514.9 222 l95.1 -95.1"/><path d="M520.9 222 l95.1 -95.1"/><path d="M526.9 222 l95.1 -95.1"/><path d="M532.9 222 l95.1 -95.1"/><path d="M538.9 222 l95.1 -95.1"/><path d="M544.9 222 l95.1 -95.1"/><path d="M550.9 222 l95.1 -95.1"/><path d="M556.9 222 l95.1 -95.1"/><path d="M562.9 222 l95.1 -95.1"/><path d="M568.9 222 l95.1 -95.1"/><path d="M574.9 222 l95.1 -95.1"/><path d="M580.9 222 l95.1 -95.1"/><path d="M586.9 222 l95.1 -95.1"/><path d="M592.9 222 l95.1 -95.1"/><path d="M598.9 222 l95.1 -95.1"/><path d="M604.9 222 l95.1 -95.1"/><path d="M610.9 222 l95.1 -95.1"/><path d="M616.9 222 l95.1 -95.1"/><path d="M622.9 222 l95.1 -95.1"/><path d="M628.9 222 l95.1 -95.1"/><path d="M634.9 222 l95.1 -95.1"/><path d="M640.9 222 l95.1 -95.1"/><path d="M646.9 222 l95.1 -95.1"/><path d="M652.9 222 l95.1 -95.1"/><path d="M658.9 222 l95.1 -95.1"/><path d="M664.9 222 l95.1 -95.1"/><path d="M670.9 222 l95.1 -95.1"/><path d="M676.9 222 l95.1 -95.1"/><path d="M682.9 222 l95.1 -95.1"/><path d="M688.9 222 l95.1 -95.1"/><path d="M694.9 222 l95.1 -95.1"/></g><rect x="597.9" y="126.9" width="95.1" height="95.1" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="597.9" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="645.5" y="241.0" class="lb" text-anchor="middle">United States</text><text x="645.5" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">8.3 ha</text><clipPath id="cl8"><rect x="704.0" y="121.9" width="100.1" height="100.1" rx="5"/></clipPath><rect x="704.0" y="121.9" width="100.1" height="100.1" rx="5" fill="#a43a2a" fill-opacity=".14"/><g clip-path="url(#cl8)" stroke="#a43a2a" stroke-width=".7" opacity=".35"><path d="M603.9 222 l100.1 -100.1"/><path d="M609.9 222 l100.1 -100.1"/><path d="M615.9 222 l100.1 -100.1"/><path d="M621.9 222 l100.1 -100.1"/><path d="M627.9 222 l100.1 -100.1"/><path d="M633.9 222 l100.1 -100.1"/><path d="M639.9 222 l100.1 -100.1"/><path d="M645.9 222 l100.1 -100.1"/><path d="M651.9 222 l100.1 -100.1"/><path d="M657.9 222 l100.1 -100.1"/><path d="M663.9 222 l100.1 -100.1"/><path d="M669.9 222 l100.1 -100.1"/><path d="M675.9 222 l100.1 -100.1"/><path d="M681.9 222 l100.1 -100.1"/><path d="M687.9 222 l100.1 -100.1"/><path d="M693.9 222 l100.1 -100.1"/><path d="M699.9 222 l100.1 -100.1"/><path d="M705.9 222 l100.1 -100.1"/><path d="M711.9 222 l100.1 -100.1"/><path d="M717.9 222 l100.1 -100.1"/><path d="M723.9 222 l100.1 -100.1"/><path d="M729.9 222 l100.1 -100.1"/><path d="M735.9 222 l100.1 -100.1"/><path d="M741.9 222 l100.1 -100.1"/><path d="M747.9 222 l100.1 -100.1"/><path d="M753.9 222 l100.1 -100.1"/><path d="M759.9 222 l100.1 -100.1"/><path d="M765.9 222 l100.1 -100.1"/><path d="M771.9 222 l100.1 -100.1"/><path d="M777.9 222 l100.1 -100.1"/><path d="M783.9 222 l100.1 -100.1"/><path d="M789.9 222 l100.1 -100.1"/><path d="M795.9 222 l100.1 -100.1"/><path d="M801.9 222 l100.1 -100.1"/><path d="M807.9 222 l100.1 -100.1"/></g><rect x="704.0" y="121.9" width="100.1" height="100.1" rx="5" fill="none" stroke="#a43a2a" stroke-width="1.5"/><rect x="704.0" y="179.0" width="43.0" height="43.0" rx="3" fill="none" stroke="#2c2418" stroke-width="1.2" stroke-dasharray="4 3"/><text x="754.1" y="241.0" class="lb" text-anchor="middle">Australia</text><text x="754.1" y="257.0" class="num" text-anchor="middle" style="fill:#a43a2a">9.2 ha</text><text x="22.0" y="280.0" class="src" text-anchor="start">Hectares of productive land and sea per person, as given in the textbook figure (W. W. Norton, adapted from Global Footprint</text><text x="22.0" y="293.0" class="src" text-anchor="start">Network data). A hectare is about two and a half acres.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#BC8A2E">
+<section class="slide" data-type="content" style="--accent:#a47722">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.4 · How Is Global Population Changing?</div>
 <h2 class="heading">The Demographic Transition</h2>
 <p class="lead">A decrease in birth and death rates linked to improvements in living conditions, birth control, and economic growth. Most countries are somewhere on this transition today.</p>
     </div>
-    <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image8.jpg" alt=""></div>
+    <div class="bleed-media contain a6-fig"><svg class="a6" viewBox="0 0 560 562" role="img" aria-label="Total fertility rate by world region from 1950 to 2023, all falling toward replacement" preserveAspectRatio="xMidYMid meet"><text x="20.0" y="30.0" class="t" text-anchor="start">Children per woman, by region</text><text x="20.0" y="48.0" class="st" text-anchor="start">total fertility rate, 1950&#8211;2023: every region has fallen,</text><text x="20.0" y="63.0" class="st" text-anchor="start">and most are now near or below replacement</text><path d="M44 500.0 H404" stroke="#6e604a" stroke-width=".8" stroke-dasharray=""/><text x="36.0" y="504.0" class="ax" text-anchor="end">0</text><path d="M44 442.9 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="446.9" class="ax" text-anchor="end">1</text><path d="M44 385.7 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="389.7" class="ax" text-anchor="end">2</text><path d="M44 328.6 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="332.6" class="ax" text-anchor="end">3</text><path d="M44 271.4 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="275.4" class="ax" text-anchor="end">4</text><path d="M44 214.3 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="218.3" class="ax" text-anchor="end">5</text><path d="M44 157.1 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="161.1" class="ax" text-anchor="end">6</text><path d="M44 100.0 H404" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="36.0" y="104.0" class="ax" text-anchor="end">7</text><text x="44.0" y="518.0" class="ax" text-anchor="middle">1950</text><text x="142.6" y="518.0" class="ax" text-anchor="middle">1970</text><text x="241.3" y="518.0" class="ax" text-anchor="middle">1990</text><text x="339.9" y="518.0" class="ax" text-anchor="middle">2010</text><path d="M44 380.0 H404" stroke="#2c2418" stroke-width="1.4" stroke-dasharray="7 5"/><text x="50.0" y="396.0" class="lbi" text-anchor="start">replacement, 2.1</text><path d="M48.9 126.9 C50.6 126.6 55.5 125.7 58.8 125.3 C62.1 124.8 65.4 124.4 68.7 123.9 C71.9 123.5 75.2 123.0 78.5 122.5 C81.8 122.0 85.1 121.6 88.4 121.1 C91.7 120.6 95.0 120.0 98.2 119.5 C101.5 119.1 104.8 118.5 108.1 118.3 C111.4 118.2 114.7 118.6 118.0 118.5 C121.3 118.4 124.5 117.8 127.8 117.7 C131.1 117.6 134.4 117.9 137.7 117.9 C141.0 117.9 144.3 117.6 147.6 117.6 C150.8 117.6 154.1 117.7 157.4 117.8 C160.7 117.8 164.0 117.7 167.3 117.9 C170.6 118.2 173.9 118.6 177.2 119.3 C180.4 119.9 183.7 120.6 187.0 121.7 C190.3 122.8 193.6 124.3 196.9 125.8 C200.2 127.4 203.5 128.7 206.7 130.9 C210.0 133.0 213.3 136.0 216.6 138.7 C219.9 141.5 223.2 144.5 226.5 147.5 C229.8 150.5 233.0 153.7 236.3 156.9 C239.6 160.2 242.9 163.8 246.2 167.0 C249.5 170.3 252.8 173.4 256.1 176.4 C259.3 179.4 262.6 182.3 265.9 185.3 C269.2 188.2 272.5 191.6 275.8 194.1 C279.1 196.6 282.4 198.3 285.6 200.1 C288.9 202.0 292.2 203.6 295.5 205.1 C298.8 206.7 302.1 208.5 305.4 209.6 C308.7 210.7 311.9 211.1 315.2 212.0 C318.5 212.9 321.8 214.1 325.1 215.1 C328.4 216.2 331.7 217.1 335.0 218.5 C338.2 219.8 341.5 221.5 344.8 223.3 C348.1 225.1 351.4 227.1 354.7 229.1 C358.0 231.2 361.3 233.3 364.5 235.7 C367.8 238.2 371.1 240.9 374.4 243.9 C377.7 246.9 381.0 250.7 384.3 253.6 C387.6 256.5 390.8 258.9 394.1 261.2 C397.4 263.5 402.4 266.3 404.0 267.3" fill="none" stroke="#a43a2a" stroke-width="2.2"/><path d="M48.9 288.4 C50.6 287.3 55.5 284.0 58.8 281.9 C62.1 279.8 65.4 278.3 68.7 276.0 C71.9 273.7 75.2 270.1 78.5 268.3 C81.8 266.6 85.1 267.0 88.4 265.7 C91.7 264.3 95.0 259.4 98.2 260.0 C101.5 260.6 104.8 264.7 108.1 269.0 C111.4 273.4 114.7 282.1 118.0 286.2 C121.3 290.2 124.5 292.1 127.8 293.3 C131.1 294.6 134.4 293.5 137.7 293.6 C141.0 293.7 144.3 290.2 147.6 294.1 C150.8 297.9 154.1 310.3 157.4 316.7 C160.7 323.1 164.0 328.2 167.3 332.5 C170.6 336.7 173.9 339.5 177.2 342.2 C180.4 345.0 183.7 347.6 187.0 349.0 C190.3 350.3 193.6 349.7 196.9 350.2 C200.2 350.8 203.5 351.7 206.7 352.3 C210.0 353.0 213.3 353.6 216.6 354.2 C219.9 354.8 223.2 355.6 226.5 356.0 C229.8 356.4 233.0 356.4 236.3 356.6 C239.6 356.7 242.9 356.7 246.2 356.8 C249.5 356.9 252.8 356.8 256.1 357.2 C259.3 357.6 262.6 358.7 265.9 359.2 C269.2 359.7 272.5 360.2 275.8 360.5 C279.1 360.7 282.4 360.4 285.6 360.5 C288.9 360.6 292.2 361.0 295.5 361.0 C298.8 361.0 302.1 360.9 305.4 360.3 C308.7 359.8 311.9 359.1 315.2 357.8 C318.5 356.5 321.8 353.0 325.1 352.5 C328.4 352.0 331.7 353.9 335.0 354.7 C338.2 355.6 341.5 356.7 344.8 357.7 C348.1 358.7 351.4 359.5 354.7 360.7 C358.0 361.9 361.3 363.4 364.5 364.9 C367.8 366.4 371.1 368.0 374.4 369.6 C377.7 371.2 381.0 373.3 384.3 374.3 C387.6 375.4 390.8 375.6 394.1 376.1 C397.4 376.7 402.4 377.4 404.0 377.6" fill="none" stroke="#3f6a68" stroke-width="2.2"/><path d="M48.9 224.8 C50.6 223.8 55.5 220.5 58.8 218.7 C62.1 217.0 65.4 215.5 68.7 214.1 C71.9 212.7 75.2 207.9 78.5 210.4 C81.8 212.9 85.1 224.4 88.4 229.1 C91.7 233.9 95.0 244.2 98.2 238.8 C101.5 233.4 104.8 201.4 108.1 196.7 C111.4 191.9 114.7 205.9 118.0 210.2 C121.3 214.6 124.5 220.8 127.8 222.7 C131.1 224.7 134.4 220.3 137.7 221.9 C141.0 223.6 144.3 228.3 147.6 232.6 C150.8 236.9 154.1 242.0 157.4 247.7 C160.7 253.4 164.0 261.5 167.3 266.9 C170.6 272.2 173.9 277.1 177.2 280.0 C180.4 282.9 183.7 283.2 187.0 284.5 C190.3 285.8 193.6 286.1 196.9 287.9 C200.2 289.8 203.5 293.5 206.7 295.4 C210.0 297.2 213.3 298.1 216.6 299.1 C219.9 300.1 223.2 299.8 226.5 301.4 C229.8 303.0 233.0 305.5 236.3 308.7 C239.6 312.0 242.9 317.6 246.2 321.1 C249.5 324.6 252.8 327.4 256.1 329.7 C259.3 332.0 262.6 333.3 265.9 334.9 C269.2 336.5 272.5 338.2 275.8 339.5 C279.1 340.8 282.4 342.0 285.6 342.9 C288.9 343.8 292.2 344.0 295.5 344.9 C298.8 345.8 302.1 347.3 305.4 348.1 C308.7 348.9 311.9 349.4 315.2 349.7 C318.5 350.1 321.8 350.0 325.1 350.1 C328.4 350.2 331.7 349.9 335.0 350.2 C338.2 350.6 341.5 351.6 344.8 352.1 C348.1 352.6 351.4 352.5 354.7 353.0 C358.0 353.5 361.3 354.4 364.5 355.0 C367.8 355.7 371.1 355.6 374.4 356.9 C377.7 358.2 381.0 361.0 384.3 363.0 C387.6 365.1 390.8 367.7 394.1 369.1 C397.4 370.5 402.4 371.0 404.0 371.4" fill="none" stroke="#2c2418" stroke-width="3.4" stroke-dasharray="1 0"/><path d="M48.9 179.5 C50.6 178.1 55.5 173.3 58.8 171.0 C62.1 168.7 65.4 167.2 68.7 165.7 C71.9 164.2 75.2 156.6 78.5 162.1 C81.8 167.6 85.1 189.5 88.4 198.6 C91.7 207.8 95.0 227.0 98.2 217.1 C101.5 207.2 104.8 148.8 108.1 139.3 C111.4 129.8 114.7 153.3 118.0 160.1 C121.3 167.0 124.5 177.5 127.8 180.3 C131.1 183.1 134.4 174.6 137.7 176.9 C141.0 179.2 144.3 187.7 147.6 194.2 C150.8 200.6 154.1 206.8 157.4 215.5 C160.7 224.3 164.0 238.1 167.3 246.9 C170.6 255.6 173.9 263.5 177.2 268.1 C180.4 272.7 183.7 272.8 187.0 274.6 C190.3 276.4 193.6 276.2 196.9 278.8 C200.2 281.4 203.5 287.6 206.7 290.2 C210.0 292.9 213.3 293.6 216.6 294.8 C219.9 296.0 223.2 295.3 226.5 297.5 C229.8 299.7 233.0 303.3 236.3 308.0 C239.6 312.7 242.9 321.1 246.2 325.8 C249.5 330.6 252.8 333.7 256.1 336.6 C259.3 339.4 262.6 341.0 265.9 343.0 C269.2 345.0 272.5 347.0 275.8 348.6 C279.1 350.3 282.4 351.7 285.6 352.9 C288.9 354.0 292.2 354.1 295.5 355.3 C298.8 356.5 302.1 358.7 305.4 359.9 C308.7 361.2 311.9 362.2 315.2 363.0 C318.5 363.8 321.8 364.3 325.1 364.7 C328.4 365.2 331.7 364.9 335.0 365.5 C338.2 366.2 341.5 367.7 344.8 368.4 C348.1 369.1 351.4 368.9 354.7 369.7 C358.0 370.4 361.3 372.0 364.5 372.7 C367.8 373.5 371.1 372.5 374.4 373.9 C377.7 375.4 381.0 378.8 384.3 381.4 C387.6 384.1 390.8 388.0 394.1 389.9 C397.4 391.7 402.4 392.1 404.0 392.5" fill="none" stroke="#a47722" stroke-width="2.2"/><path d="M48.9 168.9 C50.6 168.7 55.5 168.5 58.8 168.2 C62.1 167.9 65.4 167.4 68.7 167.0 C71.9 166.5 75.2 165.9 78.5 165.5 C81.8 165.2 85.1 164.8 88.4 164.8 C91.7 164.8 95.0 164.9 98.2 165.4 C101.5 165.8 104.8 165.7 108.1 167.4 C111.4 169.0 114.7 172.0 118.0 175.4 C121.3 178.7 124.5 183.4 127.8 187.3 C131.1 191.3 134.4 195.2 137.7 199.0 C141.0 202.8 144.3 206.2 147.6 210.1 C150.8 213.9 154.1 217.8 157.4 221.9 C160.7 226.0 164.0 230.7 167.3 234.6 C170.6 238.6 173.9 241.8 177.2 245.6 C180.4 249.4 183.7 253.4 187.0 257.2 C190.3 261.0 193.6 264.9 196.9 268.6 C200.2 272.2 203.5 275.6 206.7 279.2 C210.0 282.8 213.3 286.7 216.6 290.3 C219.9 293.9 223.2 297.6 226.5 301.0 C229.8 304.3 233.0 307.5 236.3 310.5 C239.6 313.4 242.9 316.3 246.2 318.9 C249.5 321.6 252.8 324.0 256.1 326.4 C259.3 328.8 262.6 331.0 265.9 333.3 C269.2 335.6 272.5 338.0 275.8 340.3 C279.1 342.7 282.4 344.8 285.6 347.2 C288.9 349.6 292.2 352.3 295.5 354.7 C298.8 357.1 302.1 359.6 305.4 361.5 C308.7 363.5 311.9 364.6 315.2 366.2 C318.5 367.7 321.8 369.6 325.1 370.9 C328.4 372.2 331.7 372.9 335.0 373.8 C338.2 374.7 341.5 375.4 344.8 376.3 C348.1 377.2 351.4 378.3 354.7 379.3 C358.0 380.2 361.3 380.8 364.5 381.9 C367.8 383.1 371.1 384.9 374.4 386.2 C377.7 387.5 381.0 388.4 384.3 389.8 C387.6 391.2 390.8 393.4 394.1 394.6 C397.4 395.7 402.4 396.4 404.0 396.7" fill="none" stroke="#6e4a63" stroke-width="2.2"/><path d="M48.9 316.5 C50.6 314.9 55.5 310.0 58.8 306.9 C62.1 303.9 65.4 301.3 68.7 298.1 C71.9 294.9 75.2 289.9 78.5 287.8 C81.8 285.6 85.1 285.2 88.4 285.4 C91.7 285.5 95.0 285.4 98.2 288.7 C101.5 292.0 104.8 298.4 108.1 305.1 C111.4 311.9 114.7 321.3 118.0 329.0 C121.3 336.8 124.5 346.7 127.8 351.5 C131.1 356.3 134.4 354.8 137.7 357.7 C141.0 360.6 144.3 363.3 147.6 368.7 C150.8 374.2 154.1 386.0 157.4 390.6 C160.7 395.2 164.0 395.5 167.3 396.4 C170.6 397.3 173.9 396.4 177.2 396.2 C180.4 396.1 183.7 395.7 187.0 395.7 C190.3 395.6 193.6 395.5 196.9 395.7 C200.2 395.9 203.5 396.9 206.7 396.9 C210.0 396.9 213.3 396.0 216.6 395.5 C219.9 395.1 223.2 395.5 226.5 394.1 C229.8 392.7 233.0 388.7 236.3 387.0 C239.6 385.4 242.9 384.3 246.2 384.3 C249.5 384.3 252.8 386.1 256.1 386.9 C259.3 387.8 262.6 388.8 265.9 389.4 C269.2 390.0 272.5 390.6 275.8 390.5 C279.1 390.4 282.4 389.2 285.6 388.8 C288.9 388.4 292.2 388.1 295.5 387.8 C298.8 387.5 302.1 387.3 305.4 387.0 C308.7 386.7 311.9 386.8 315.2 386.1 C318.5 385.3 321.8 382.3 325.1 382.6 C328.4 383.0 331.7 386.3 335.0 388.2 C338.2 390.1 341.5 392.6 344.8 393.9 C348.1 395.3 351.4 395.7 354.7 396.1 C358.0 396.5 361.3 395.7 364.5 396.5 C367.8 397.3 371.1 399.5 374.4 400.9 C377.7 402.3 381.0 403.8 384.3 404.9 C387.6 406.1 390.8 407.1 394.1 407.8 C397.4 408.4 402.4 408.6 404.0 408.7" fill="none" stroke="#2e4a6b" stroke-width="2.2"/><path d="M48.9 348.0 C50.6 348.4 55.5 349.8 58.8 350.2 C62.1 350.5 65.4 350.0 68.7 350.1 C71.9 350.1 75.2 350.4 78.5 350.6 C81.8 350.8 85.1 350.8 88.4 351.3 C91.7 351.7 95.0 352.3 98.2 353.1 C101.5 354.0 104.8 354.9 108.1 356.2 C111.4 357.4 114.7 359.8 118.0 360.8 C121.3 361.8 124.5 360.8 127.8 361.9 C131.1 362.9 134.4 365.7 137.7 367.1 C141.0 368.5 144.3 368.4 147.6 370.2 C150.8 372.0 154.1 375.8 157.4 377.8 C160.7 379.7 164.0 380.4 167.3 381.8 C170.6 383.2 173.9 384.8 177.2 386.1 C180.4 387.3 183.7 388.0 187.0 389.0 C190.3 390.0 193.6 391.4 196.9 392.0 C200.2 392.6 203.5 391.8 206.7 392.3 C210.0 392.9 213.3 394.8 216.6 395.2 C219.9 395.6 223.2 393.9 226.5 394.6 C229.8 395.3 233.0 397.6 236.3 399.4 C239.6 401.2 242.9 403.0 246.2 405.4 C249.5 407.7 252.8 411.4 256.1 413.4 C259.3 415.3 262.6 416.2 265.9 417.0 C269.2 417.9 272.5 418.0 275.8 418.5 C279.1 419.0 282.4 419.9 285.6 420.2 C288.9 420.4 292.2 420.4 295.5 419.9 C298.8 419.5 302.1 418.1 305.4 417.5 C308.7 417.0 311.9 417.3 315.2 416.5 C318.5 415.6 321.8 413.6 325.1 412.3 C328.4 411.0 331.7 409.0 335.0 408.5 C338.2 408.0 341.5 409.2 344.8 409.3 C348.1 409.4 351.4 409.2 354.7 409.0 C358.0 408.9 361.3 408.0 364.5 408.3 C367.8 408.6 371.1 409.9 374.4 411.0 C377.7 412.2 381.0 414.3 384.3 415.1 C387.6 415.9 390.8 415.0 394.1 415.8 C397.4 416.7 402.4 419.5 404.0 420.3" fill="none" stroke="#7d8f5e" stroke-width="2.2"/><path d="M407.0 267.3 C418.0 267.3 418.0 263.3 428.0 263.3" fill="none" stroke="#a43a2a" stroke-width=".8"/><circle cx="404.0" cy="267.3" r="3" fill="#a43a2a"/><text x="432.0" y="267.3" class="lb" text-anchor="start" style="fill:#a43a2a">Africa <tspan class="num" style="font-size:11.5px">4.1</tspan></text><path d="M407.0 371.4 C418.0 371.4 418.0 367.4 428.0 367.4" fill="none" stroke="#2c2418" stroke-width=".8"/><circle cx="404.0" cy="371.4" r="3" fill="#2c2418"/><text x="432.0" y="371.4" class="lb" text-anchor="start" style="fill:#2c2418">World <tspan class="num" style="font-size:11.5px">2.3</tspan></text><path d="M407.0 377.6 C418.0 377.6 418.0 382.4 428.0 382.4" fill="none" stroke="#3f6a68" stroke-width=".8"/><circle cx="404.0" cy="377.6" r="3" fill="#3f6a68"/><text x="432.0" y="386.4" class="lb" text-anchor="start" style="fill:#3f6a68">Oceania <tspan class="num" style="font-size:11.5px">2.1</tspan></text><path d="M407.0 392.5 C418.0 392.5 418.0 397.4 428.0 397.4" fill="none" stroke="#a47722" stroke-width=".8"/><circle cx="404.0" cy="392.5" r="3" fill="#a47722"/><text x="432.0" y="401.4" class="lb" text-anchor="start" style="fill:#a47722">Asia <tspan class="num" style="font-size:11.5px">1.9</tspan></text><path d="M407.0 396.7 C418.0 396.7 418.0 412.4 428.0 412.4" fill="none" stroke="#6e4a63" stroke-width=".8"/><circle cx="404.0" cy="396.7" r="3" fill="#6e4a63"/><text x="432.0" y="416.4" class="lb" text-anchor="start" style="fill:#6e4a63">Latin America <tspan class="num" style="font-size:11.5px">1.8</tspan></text><path d="M407.0 408.7 C418.0 408.7 418.0 427.4 428.0 427.4" fill="none" stroke="#2e4a6b" stroke-width=".8"/><circle cx="404.0" cy="408.7" r="3" fill="#2e4a6b"/><text x="432.0" y="431.4" class="lb" text-anchor="start" style="fill:#2e4a6b">Northern America <tspan class="num" style="font-size:11.5px">1.6</tspan></text><path d="M407.0 420.3 C418.0 420.3 418.0 442.4 428.0 442.4" fill="none" stroke="#7d8f5e" stroke-width=".8"/><circle cx="404.0" cy="420.3" r="3" fill="#7d8f5e"/><text x="432.0" y="446.4" class="lb" text-anchor="start" style="fill:#7d8f5e">Europe <tspan class="num" style="font-size:11.5px">1.4</tspan></text><text x="20.0" y="540.0" class="src" text-anchor="start">UN World Population Prospects 2024, via Our World in Data. UN regions; the textbook</text><text x="20.0" y="553.0" class="src" text-anchor="start">figure used World Bank regions for 1960&#8211;2010.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#BC8A2E">
+<section class="slide" data-type="content" style="--accent:#a47722">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.4 · The Three Phases of Demographic Transition</div>
 <h2 class="heading">From High to Low Death and Birth Rates</h2>
 <div class="pairs"><div class="pair"><div class="pair-head">1 · Mortality Transition</div><div class="pair-desc">Death rates fall as food, water, and medical care improve. Birth rates stay high → rapid population growth.</div></div><div class="pair"><div class="pair-head">2 · Fertility Transition</div><div class="pair-desc">Societal changes reduce birth rates even as death rates stay low → growth slows. Demographic window: the workforce dominates.</div></div><div class="pair"><div class="pair-head">3 · Stability Transition</div><div class="pair-desc">Low birth rates match low death rates → zero population growth. Some countries now face below-replacement TFRs.</div></div></div>
     </div>
-    <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image9.jpg" alt=""></div>
+    <div class="bleed-media contain a6-fig"><svg class="a6" viewBox="0 0 540 536" role="img" aria-label="Death rate falls first, birth rate later, and population rises then levels off" preserveAspectRatio="xMidYMid meet"><text x="24.0" y="30.0" class="t" text-anchor="start">The three phases of</text><text x="24.0" y="52.0" class="t" text-anchor="start">the demographic transition</text><circle cx="106.0" cy="88" r="12" fill="none" stroke="#a47722" stroke-width="1.5"/><text x="106.0" y="92.5" class="num" text-anchor="middle" style="fill:#a47722;font-size:12px">1</text><text x="106.0" y="118.0" class="lb" text-anchor="middle">Mortality</text><text x="106.0" y="132.0" class="lbi" text-anchor="middle">transition</text><circle cx="270.0" cy="88" r="12" fill="none" stroke="#a47722" stroke-width="1.5"/><text x="270.0" y="92.5" class="num" text-anchor="middle" style="fill:#a47722;font-size:12px">2</text><text x="270.0" y="118.0" class="lb" text-anchor="middle">Fertility</text><text x="270.0" y="132.0" class="lbi" text-anchor="middle">transition</text><path d="M188.0 80 V470" stroke="#6e604a" stroke-width=".9" stroke-dasharray="2 5"/><circle cx="434.0" cy="88" r="12" fill="none" stroke="#a47722" stroke-width="1.5"/><text x="434.0" y="92.5" class="num" text-anchor="middle" style="fill:#a47722;font-size:12px">3</text><text x="434.0" y="118.0" class="lb" text-anchor="middle">Stability</text><text x="434.0" y="132.0" class="lbi" text-anchor="middle">transition</text><path d="M352.0 80 V470" stroke="#6e604a" stroke-width=".9" stroke-dasharray="2 5"/><path d="M24 470 H516" stroke="#6e604a" stroke-width="1"/><path d="M24.0 181.1 L28.1 181.1 L32.2 181.2 L36.3 181.2 L40.4 181.2 L44.5 181.2 L48.6 181.3 L52.7 181.3 L56.8 181.3 L60.9 181.4 L65.0 181.4 L69.1 181.5 L73.2 181.5 L77.3 181.6 L81.4 181.7 L85.5 181.8 L89.6 181.9 L93.7 182.0 L97.8 182.1 L101.9 182.3 L106.0 182.5 L110.1 182.6 L114.2 182.9 L118.3 183.1 L122.4 183.4 L126.5 183.7 L130.6 184.1 L134.7 184.5 L138.8 184.9 L142.9 185.4 L147.0 186.0 L151.1 186.6 L155.2 187.4 L159.3 188.2 L163.4 189.1 L167.5 190.2 L171.6 191.3 L175.7 192.6 L179.8 194.1 L183.9 195.7 L188.0 197.5 L192.1 199.5 L196.2 201.7 L200.3 204.2 L204.4 206.9 L208.5 209.9 L212.6 213.2 L216.7 216.8 L220.8 220.7 L224.9 224.9 L229.0 229.5 L233.1 234.3 L237.2 239.5 L241.3 245.0 L245.4 250.8 L249.5 256.9 L253.6 263.2 L257.7 269.6 L261.8 276.3 L265.9 283.0 L270.0 289.8 L274.1 296.6 L278.2 303.3 L282.3 310.0 L286.4 316.4 L290.5 322.7 L294.6 328.8 L298.7 334.6 L302.8 340.1 L306.9 345.3 L311.0 350.1 L315.1 354.7 L319.2 358.9 L323.3 362.8 L327.4 366.4 L331.5 369.7 L335.6 372.7 L339.7 375.4 L343.8 377.9 L347.9 380.1 L352.0 382.1 L356.1 391.6 L360.2 395.0 L364.3 395.1 L364.3 399.2 L360.2 401.1 L356.1 405.5 L352.0 408.7 L347.9 408.7 L343.8 408.7 L339.7 408.7 L335.6 408.7 L331.5 408.7 L327.4 408.6 L323.3 408.6 L319.2 408.6 L315.1 408.6 L311.0 408.5 L306.9 408.5 L302.8 408.4 L298.7 408.4 L294.6 408.3 L290.5 408.3 L286.4 408.2 L282.3 408.1 L278.2 408.0 L274.1 407.9 L270.0 407.7 L265.9 407.6 L261.8 407.4 L257.7 407.2 L253.6 407.0 L249.5 406.7 L245.4 406.4 L241.3 406.1 L237.2 405.7 L233.1 405.3 L229.0 404.8 L224.9 404.2 L220.8 403.6 L216.7 402.9 L212.6 402.1 L208.5 401.2 L204.4 400.1 L200.3 398.9 L196.2 397.6 L192.1 396.1 L188.0 394.4 L183.9 392.5 L179.8 390.4 L175.7 388.0 L171.6 385.4 L167.5 382.5 L163.4 379.2 L159.3 375.7 L155.2 371.8 L151.1 367.5 L147.0 362.9 L142.9 358.0 L138.8 352.7 L134.7 347.0 L130.6 341.0 L126.5 334.7 L122.4 328.2 L118.3 321.5 L114.2 314.6 L110.1 307.6 L106.0 300.6 L101.9 293.6 L97.8 286.7 L93.7 279.9 L89.6 273.3 L85.5 267.0 L81.4 261.0 L77.3 255.2 L73.2 249.9 L69.1 244.8 L65.0 240.1 L60.9 235.8 L56.8 231.9 L52.7 228.2 L48.6 225.0 L44.5 222.0 L40.4 219.3 L36.3 216.9 L32.2 214.7 L28.1 212.8 L24.0 211.0 Z" fill="#a47722" opacity=".14"/><path d="M24.0 367.5 L28.1 367.0 L32.2 366.4 L36.3 365.8 L40.4 365.1 L44.5 364.4 L48.6 363.6 L52.7 362.8 L56.8 361.9 L60.9 361.0 L65.0 360.0 L69.1 358.9 L73.2 357.7 L77.3 356.5 L81.4 355.2 L85.5 353.9 L89.6 352.4 L93.7 350.9 L97.8 349.2 L101.9 347.5 L106.0 345.7 L110.1 343.7 L114.2 341.7 L118.3 339.5 L122.4 337.3 L126.5 334.9 L130.6 332.4 L134.7 329.8 L138.8 327.1 L142.9 324.3 L147.0 321.4 L151.1 318.3 L155.2 315.2 L159.3 311.9 L163.4 308.5 L167.5 305.1 L171.6 301.5 L175.7 297.9 L179.8 294.2 L183.9 290.5 L188.0 286.6 L192.1 282.8 L196.2 278.9 L200.3 274.9 L204.4 271.0 L208.5 267.0 L212.6 263.1 L216.7 259.2 L220.8 255.3 L224.9 251.4 L229.0 247.6 L233.1 243.8 L237.2 240.1 L241.3 236.5 L245.4 233.0 L249.5 229.6 L253.6 226.2 L257.7 223.0 L261.8 219.9 L265.9 216.8 L270.0 213.9 L274.1 211.1 L278.2 208.4 L282.3 205.9 L286.4 203.4 L290.5 201.1 L294.6 198.8 L298.7 196.7 L302.8 194.7 L306.9 192.8 L311.0 191.0 L315.1 189.2 L319.2 187.6 L323.3 186.1 L327.4 184.7 L331.5 183.3 L335.6 182.0 L339.7 180.8 L343.8 179.7 L347.9 178.6 L352.0 177.7 L356.1 176.7 L360.2 175.9 L364.3 175.0 L368.4 174.3 L372.5 173.6 L376.6 172.9 L380.7 172.3 L384.8 171.7 L388.9 171.2 L393.0 170.7 L397.1 170.2 L401.2 169.8 L405.3 169.4 L409.4 169.0 L413.5 168.6 L417.6 168.3 L421.7 168.0 L425.8 167.7 L429.9 167.5 L434.0 167.2 L438.1 167.0 L442.2 166.8 L446.3 166.6 L450.4 166.4 L454.5 166.2 L458.6 166.1 L462.7 165.9 L466.8 165.8 L470.9 165.6 L475.0 165.5 L479.1 165.4 L483.2 165.3 L487.3 165.2 L491.4 165.1 L495.5 165.1 L499.6 165.0 L503.7 164.9 L507.8 164.8 L511.9 164.8 L516.0 164.7" fill="none" stroke="#a43a2a" stroke-width="3.4"/><path d="M24.0 181.1 L28.1 181.1 L32.2 181.2 L36.3 181.2 L40.4 181.2 L44.5 181.2 L48.6 181.3 L52.7 181.3 L56.8 181.3 L60.9 181.4 L65.0 181.4 L69.1 181.5 L73.2 181.5 L77.3 181.6 L81.4 181.7 L85.5 181.8 L89.6 181.9 L93.7 182.0 L97.8 182.1 L101.9 182.3 L106.0 182.5 L110.1 182.6 L114.2 182.9 L118.3 183.1 L122.4 183.4 L126.5 183.7 L130.6 184.1 L134.7 184.5 L138.8 184.9 L142.9 185.4 L147.0 186.0 L151.1 186.6 L155.2 187.4 L159.3 188.2 L163.4 189.1 L167.5 190.2 L171.6 191.3 L175.7 192.6 L179.8 194.1 L183.9 195.7 L188.0 197.5 L192.1 199.5 L196.2 201.7 L200.3 204.2 L204.4 206.9 L208.5 209.9 L212.6 213.2 L216.7 216.8 L220.8 220.7 L224.9 224.9 L229.0 229.5 L233.1 234.3 L237.2 239.5 L241.3 245.0 L245.4 250.8 L249.5 256.9 L253.6 263.2 L257.7 269.6 L261.8 276.3 L265.9 283.0 L270.0 289.8 L274.1 296.6 L278.2 303.3 L282.3 310.0 L286.4 316.4 L290.5 322.7 L294.6 328.8 L298.7 334.6 L302.8 340.1 L306.9 345.3 L311.0 350.1 L315.1 354.7 L319.2 358.9 L323.3 362.8 L327.4 366.4 L331.5 369.7 L335.6 372.7 L339.7 375.4 L343.8 377.9 L347.9 380.1 L352.0 382.1 L356.1 391.6 L360.2 395.0 L364.3 395.1 L368.4 392.3 L372.5 388.1 L376.6 384.2 L380.7 382.2 L384.8 383.2 L388.9 387.1 L393.0 392.8 L397.1 398.7 L401.2 403.1 L405.3 404.6 L409.4 402.9 L413.5 398.8 L417.6 393.6 L421.7 389.3 L425.8 387.3 L429.9 388.4 L434.0 392.3 L438.1 397.8 L442.2 403.1 L446.3 406.5 L450.4 407.0 L454.5 404.4 L458.6 399.6 L462.7 394.2 L466.8 390.1 L470.9 388.6 L475.0 390.3 L479.1 394.5 L483.2 400.0 L487.3 404.9 L491.4 407.6 L495.5 407.3 L499.6 404.0 L503.7 398.8 L507.8 393.5 L511.9 389.9 L516.0 389.1" fill="none" stroke="#4f6e3e" stroke-width="2.4"/><path d="M24.0 211.0 L28.1 212.8 L32.2 214.7 L36.3 216.9 L40.4 219.3 L44.5 222.0 L48.6 225.0 L52.7 228.2 L56.8 231.9 L60.9 235.8 L65.0 240.1 L69.1 244.8 L73.2 249.9 L77.3 255.2 L81.4 261.0 L85.5 267.0 L89.6 273.3 L93.7 279.9 L97.8 286.7 L101.9 293.6 L106.0 300.6 L110.1 307.6 L114.2 314.6 L118.3 321.5 L122.4 328.2 L126.5 334.7 L130.6 341.0 L134.7 347.0 L138.8 352.7 L142.9 358.0 L147.0 362.9 L151.1 367.5 L155.2 371.8 L159.3 375.7 L163.4 379.2 L167.5 382.5 L171.6 385.4 L175.7 388.0 L179.8 390.4 L183.9 392.5 L188.0 394.4 L192.1 396.1 L196.2 397.6 L200.3 398.9 L204.4 400.1 L208.5 401.2 L212.6 402.1 L216.7 402.9 L220.8 403.6 L224.9 404.2 L229.0 404.8 L233.1 405.3 L237.2 405.7 L241.3 406.1 L245.4 406.4 L249.5 406.7 L253.6 407.0 L257.7 407.2 L261.8 407.4 L265.9 407.6 L270.0 407.7 L274.1 407.9 L278.2 408.0 L282.3 408.1 L286.4 408.2 L290.5 408.3 L294.6 408.3 L298.7 408.4 L302.8 408.4 L306.9 408.5 L311.0 408.5 L315.1 408.6 L319.2 408.6 L323.3 408.6 L327.4 408.6 L331.5 408.7 L335.6 408.7 L339.7 408.7 L343.8 408.7 L347.9 408.7 L352.0 408.7 L356.1 405.5 L360.2 401.1 L364.3 399.2 L368.4 400.5 L372.5 404.6 L376.6 410.0 L380.7 415.0 L384.8 417.9 L388.9 417.9 L393.0 414.8 L397.1 409.7 L401.2 404.4 L405.3 400.5 L409.4 399.3 L413.5 401.3 L417.6 405.8 L421.7 411.2 L425.8 415.9 L429.9 418.2 L434.0 417.4 L438.1 413.8 L442.2 408.5 L446.3 403.3 L450.4 399.9 L454.5 399.5 L458.6 402.1 L462.7 407.0 L466.8 412.4 L470.9 416.7 L475.0 418.3 L479.1 416.8 L483.2 412.6 L487.3 407.2 L491.4 402.3 L495.5 399.5 L499.6 399.8 L503.7 403.1 L507.8 408.2 L511.9 413.6 L516.0 417.3" fill="none" stroke="#2e4a6b" stroke-width="2.4"/><text x="214.0" y="334.0" class="lbi" text-anchor="middle">natural increase:</text><text x="214.0" y="348.0" class="lbi" text-anchor="middle">births outrun deaths</text><text x="34.0" y="171.0" class="lb" text-anchor="start" style="fill:#4f6e3e">birth rate</text><text x="104.0" y="334.0" class="lb" text-anchor="end" style="fill:#2e4a6b">death rate</text><text x="30.0" y="396.8" class="lb" text-anchor="start" style="fill:#a43a2a">total population</text><text x="512.0" y="452.4" class="lbi" text-anchor="end">rates meet low and</text><text x="512.0" y="466.4" class="lbi" text-anchor="end">wander together</text><text x="270.0" y="490.0" class="k" text-anchor="middle">time</text><text x="24.0" y="514.0" class="src" text-anchor="start">Schematic, after the textbook figure. Rates are per 1,000 people a year;</text><text x="24.0" y="527.0" class="src" text-anchor="start">the curves show shape, not a particular country.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#BC8A2E">
+<section class="slide" data-type="content" style="--accent:#a47722">
   <div class="stack-grid">
     <div class="stack-top">
       <div class="stack-head">
@@ -1635,14 +1790,14 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 <h2 class="heading">The Five Stages of the Demographic Transition</h2>
       </div>
       <div class="stack-body">
-<p class="note">Source: Max Roser (2023), “Demographic transition: Why is rapid population growth a temporary phenomenon?” — Our World in Data.</p>
+<p class="note">Source: Max Roser (2023), “Demographic transition: Why is rapid population growth a temporary phenomenon?” Our World in Data.</p>
       </div>
     </div>
     <div class="stack-media contain"><img loading="lazy" decoding="async" data-src="media/image10.png" alt=""></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#BC8A2E">
+<section class="slide" data-type="content" style="--accent:#a47722">
   <div class="stack-grid">
     <div class="stack-top">
       <div class="stack-head">
@@ -1657,12 +1812,12 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide embed" data-type="embed" style="--accent:#BC8A2E">
+<section class="slide embed" data-type="embed" style="--accent:#a47722">
   <div class="embed-head">
     <div class="embed-head-text">
       <div class="eyebrow">6.4 · Demographic Transition</div>
       <h2 class="embed-title">The Demographic Transition: Sweden</h2>
-      <div class="embed-sub">Our World in Data — Brian Mitchell, International Historical Statistics (2013)</div>
+      <div class="embed-sub">Our World in Data, from Brian Mitchell, International Historical Statistics (2013)</div>
     </div>
     <a class="embed-open" href="https://ourworldindata.org/population-growth" target="_blank" rel="noopener">Our World in Data ↗</a>
   </div>
@@ -1670,7 +1825,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     <iframe class="embed-frame" data-src="https://ourworldindata.org/grapher/demographic-transition-sweden?time=1749..2010&tab=line" title="The Demographic Transition: Sweden" loading="lazy" allow="web-share; clipboard-write"></iframe>
   </div>
 </section>
-<section class="slide embed ac-tool" data-type="embed" style="--accent:#BC8A2E">
+<section class="slide embed ac-tool" data-type="embed" style="--accent:#a47722">
   <div class="embed-head">
     <div class="embed-head-text">
       <div class="eyebrow">6.4 · Demographic Transition</div>
@@ -1683,35 +1838,35 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     <iframe class="embed-frame" data-src="population-dynamics/index.html?embed=1&amp;focus=builder#builder" title="DTM Explorer" loading="lazy"></iframe>
   </div>
 </section>
-<section class="slide" data-type="content" style="--accent:#B5651D">
+<section class="slide" data-type="content" style="--accent:#9a5a2c">
   <div class="bleed-grid">
     <div class="bleed-text">
-<div class="eyebrow">6.5 · US Demographic Transition — The Baby Boom</div>
+<div class="eyebrow">6.5 · US Demographic Transition: The Baby Boom</div>
 <h2 class="heading">An American Case Study</h2>
 <div class="stat-row"><div class="stat-box"><div class="stat-num">2.1 → 3.7</div><div class="stat-lbl">TFR during the baby boom (1946–1964)</div></div></div>
-<ul class="bullets"><li><strong>1935–1955:</strong> the US death rate fell from 11 to 9.3 per 1,000; infant mortality dropped from 58 to 28 per 1,000.</li><li>TFR rose from 2.1 to 3.7 → the 'baby boom' generation, born 1946–1964.</li><li>Baby-boomer TFR fell back to 2.1 by the early 1970s — the fertility transition began.</li><li>By the time boomers reached retirement age (2011), the workforce had surpassed 75% of the population — the demographic window at work.</li><li><strong>Question:</strong> What does it indicate if a population pyramid has a broad base?</li><li class="sub stage-item">Birth rates are high.</li></ul>
+<ul class="bullets"><li><strong>1935–1955:</strong> the US death rate fell from 11 to 9.3 per 1,000; infant mortality dropped from 58 to 28 per 1,000.</li><li>TFR rose from 2.1 to 3.7 → the 'baby boom' generation, born 1946–1964.</li><li>Baby-boomer TFR fell back to 2.1 by the early 1970s, when the fertility transition began.</li><li>By the time boomers reached retirement age (2011), the workforce had surpassed 75% of the population. That is the demographic window at work.</li><li><strong>Question:</strong> What does it indicate if a population pyramid has a broad base?</li><li class="sub stage-item">Birth rates are high.</li></ul>
     </div>
     <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image14.jpg" alt=""></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#B5651D">
+<section class="slide" data-type="content" style="--accent:#9a5a2c">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.5 · What Factors Facilitate a Demographic Transition?</div>
 <h2 class="heading">Urbanization, Health, and Education</h2>
-<div class="pairs"><div class="pair"><div class="pair-head">Urbanization</div><div class="pair-desc">People moving to cities for jobs have lower fertility. Global average urban TFR is 2.2 vs. 3.0 in rural areas.</div></div><div class="pair"><div class="pair-head">Health Care</div><div class="pair-desc">Falling infant mortality reduces the incentive to have many children 'to ensure some survive' — fewer but healthier children.</div></div><div class="pair"><div class="pair-head">Education</div><div class="pair-desc">Higher literate life expectancy (LLE) predicts lower TFR. Education, especially for girls, is the most powerful predictor of fertility decline.</div></div></div>
+<div class="pairs"><div class="pair"><div class="pair-head">Urbanization</div><div class="pair-desc">People moving to cities for jobs have lower fertility. Global average urban TFR is 2.2 vs. 3.0 in rural areas.</div></div><div class="pair"><div class="pair-head">Health Care</div><div class="pair-desc">Falling infant mortality reduces the incentive to have many children 'to ensure some survive', so families have fewer but healthier children.</div></div><div class="pair"><div class="pair-head">Education</div><div class="pair-desc">Higher literate life expectancy (LLE) predicts lower TFR. Education, especially for girls, is the most powerful predictor of fertility decline.</div></div></div>
     </div>
     <div class="bleed-media cover"><img loading="lazy" decoding="async" data-src="media/image15.jpg" alt=""></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#7D5BA6">
+<section class="slide" data-type="content" style="--accent:#9b3d4a">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.6 · How Does Empowering Women Change Populations?</div>
 <h2 class="heading">Education, Opportunity, and Fertility</h2>
-<ul class="bullets"><li>Population declines rapidly when large numbers of women in developing countries obtain secondary (high-school) education — they marry later and have fewer, healthier children.</li><li>Educated women have greater economic opportunity, raising the cost of more children relative to income.</li><li><strong>Family planning:</strong> access to contraception and reproductive health care is critical to enabling women's choices.</li></ul>
+<ul class="bullets"><li>Population declines rapidly when large numbers of women in developing countries obtain secondary (high-school) education: they marry later and have fewer, healthier children.</li><li>Educated women have greater economic opportunity, raising the cost of more children relative to income.</li><li><strong>Family planning:</strong> access to contraception and reproductive health care is critical to enabling women's choices.</li></ul>
     </div>
     <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image16.jpg" alt=""></div>
   </div>
@@ -4581,11 +4736,11 @@ window.__deckLiveReady.then(function(live){
 
 })();</script>
 </section>
-<section class="slide" data-type="content" style="--accent:#52796F">
+<section class="slide" data-type="content" style="--accent:#3f6a68">
   <div class="stack-grid">
     <div class="stack-top">
       <div class="stack-head">
-<div class="eyebrow">6.7 · Global Comparisons — Ecological Footprint Analysis</div>
+<div class="eyebrow">6.7 · Global Comparisons: Ecological Footprint Analysis</div>
 <h2 class="heading">Who Consumes How Much?</h2>
       </div>
       <div class="stack-body">
@@ -4593,11 +4748,11 @@ window.__deckLiveReady.then(function(live){
 <ul class="bullets"><li>As developing countries grow economically, their per-capita footprints rise.</li><li>Sustainability requires both reducing per-capita consumption in wealthy countries and enabling lower-impact development in poorer ones.</li></ul>
       </div>
     </div>
-    <div class="stack-media contain"><img loading="lazy" decoding="async" data-src="media/image18.jpg" alt=""></div>
+    <div class="stack-media contain a6-fig"><svg class="a6" viewBox="0 0 916 390" role="img" aria-label="Table of the ten largest and ten smallest ecological footprints per person in 2018" preserveAspectRatio="xMidYMid meet"><text x="24.0" y="30.0" class="t" text-anchor="start"><tspan style="fill:#3f6a68;font-style:normal;font-family:Inter;font-weight:800;font-size:12px;letter-spacing:.14em">TABLE 6.2</tspan>&#160;&#160;Countries ranked by ecological footprint per person, 2018</text><text x="24.0" y="62.0" class="k" text-anchor="start">Ten largest</text><text x="444.0" y="62.0" class="k" text-anchor="end">global hectares</text><path d="M24 70 H444" stroke="#2c2418" stroke-width="1.2"/><rect x="20" y="76" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="46.0" y="92.0" class="ax" text-anchor="end">1</text><text x="58.0" y="92.0" class="lb" text-anchor="start">Qatar</text><rect x="234" y="83" width="150.2" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 79 V95" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="92.0" class="num" text-anchor="end">14.3</text><text x="46.0" y="117.0" class="ax" text-anchor="end">2</text><text x="58.0" y="117.0" class="lb" text-anchor="start">Luxembourg</text><rect x="234" y="108" width="136.5" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 104 V120" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="117.0" class="num" text-anchor="end">13.0</text><rect x="20" y="126" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="46.0" y="142.0" class="ax" text-anchor="end">3</text><text x="58.0" y="142.0" class="lb" text-anchor="start">Bahrain</text><rect x="234" y="133" width="86.1" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 129 V145" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="142.0" class="num" text-anchor="end">8.2</text><text x="46.0" y="167.0" class="ax" text-anchor="end">4</text><text x="58.0" y="167.0" class="lb" text-anchor="start">United States</text><rect x="234" y="158" width="85.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 154 V170" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="167.0" class="num" text-anchor="end">8.1</text><rect x="20" y="176" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="46.0" y="192.0" class="ax" text-anchor="end">5</text><text x="58.0" y="192.0" class="lb" text-anchor="start">United Arab Emirates</text><rect x="234" y="183" width="85.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 179 V195" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="192.0" class="num" text-anchor="end">8.1</text><text x="46.0" y="217.0" class="ax" text-anchor="end">6</text><text x="58.0" y="217.0" class="lb" text-anchor="start">Canada</text><rect x="234" y="208" width="85.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 204 V220" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="217.0" class="num" text-anchor="end">8.1</text><rect x="20" y="226" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="46.0" y="242.0" class="ax" text-anchor="end">7</text><text x="58.0" y="242.0" class="lb" text-anchor="start">Estonia</text><rect x="234" y="233" width="84.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 229 V245" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="242.0" class="num" text-anchor="end">8.0</text><text x="46.0" y="267.0" class="ax" text-anchor="end">8</text><text x="58.0" y="267.0" class="lb" text-anchor="start">Kuwait</text><rect x="234" y="258" width="83.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 254 V270" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="267.0" class="num" text-anchor="end">7.9</text><rect x="20" y="276" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="46.0" y="292.0" class="ax" text-anchor="end">9</text><text x="58.0" y="292.0" class="lb" text-anchor="start">Belize</text><rect x="234" y="283" width="83.0" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 279 V295" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="292.0" class="num" text-anchor="end">7.9</text><text x="46.0" y="317.0" class="ax" text-anchor="end">10</text><text x="58.0" y="317.0" class="lb" text-anchor="start">Trinidad and Tobago</text><rect x="234" y="308" width="77.7" height="9" rx="4.5" fill="#a43a2a" opacity=".78"/><path d="M250.8 304 V320" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="444.0" y="317.0" class="num" text-anchor="end">7.4</text><path d="M24 334 H444" stroke="#6e604a" stroke-width=".8"/><text x="470.0" y="62.0" class="k" text-anchor="start">Ten smallest</text><text x="890.0" y="62.0" class="k" text-anchor="end">global hectares</text><path d="M470 70 H890" stroke="#2c2418" stroke-width="1.2"/><rect x="466" y="76" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="492.0" y="92.0" class="ax" text-anchor="end">179</text><text x="504.0" y="92.0" class="lb" text-anchor="start">Burundi</text><rect x="680" y="83" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 79 V95" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="92.0" class="num" text-anchor="end">0.8</text><text x="492.0" y="117.0" class="ax" text-anchor="end">180</text><text x="504.0" y="117.0" class="lb" text-anchor="start">Eritrea</text><rect x="680" y="108" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 104 V120" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="117.0" class="num" text-anchor="end">0.8</text><rect x="466" y="126" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="492.0" y="142.0" class="ax" text-anchor="end">181</text><text x="504.0" y="142.0" class="lb" text-anchor="start">Mozambique</text><rect x="680" y="133" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 129 V145" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="142.0" class="num" text-anchor="end">0.8</text><text x="492.0" y="167.0" class="ax" text-anchor="end">182</text><text x="504.0" y="167.0" class="lb" text-anchor="start">Dem. Rep. of the Congo</text><rect x="680" y="158" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 154 V170" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="167.0" class="num" text-anchor="end">0.8</text><rect x="466" y="176" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="492.0" y="192.0" class="ax" text-anchor="end">183</text><text x="504.0" y="192.0" class="lb" text-anchor="start">Pakistan</text><rect x="680" y="183" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 179 V195" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="192.0" class="num" text-anchor="end">0.8</text><text x="492.0" y="217.0" class="ax" text-anchor="end">184</text><text x="504.0" y="217.0" class="lb" text-anchor="start">Rwanda</text><rect x="680" y="208" width="8.4" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 204 V220" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="217.0" class="num" text-anchor="end">0.8</text><rect x="466" y="226" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="492.0" y="242.0" class="ax" text-anchor="end">185</text><text x="504.0" y="242.0" class="lb" text-anchor="start">Afghanistan</text><rect x="680" y="233" width="7.3" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 229 V245" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="242.0" class="num" text-anchor="end">0.7</text><text x="492.0" y="267.0" class="ax" text-anchor="end">186</text><text x="504.0" y="267.0" class="lb" text-anchor="start">Haiti</text><rect x="680" y="258" width="6.3" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 254 V270" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="267.0" class="num" text-anchor="end">0.6</text><rect x="466" y="276" width="420" height="25" rx="6" fill="#f6ead1" opacity=".55"/><text x="492.0" y="292.0" class="ax" text-anchor="end">187</text><text x="504.0" y="292.0" class="lb" text-anchor="start">Timor-Leste</text><rect x="680" y="283" width="6.3" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 279 V295" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="292.0" class="num" text-anchor="end">0.6</text><text x="492.0" y="317.0" class="ax" text-anchor="end">188</text><text x="504.0" y="317.0" class="lb" text-anchor="start">Yemen</text><rect x="680" y="308" width="5.2" height="9" rx="4.5" fill="#4f6e3e" opacity=".78"/><path d="M696.8 304 V320" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="890.0" y="317.0" class="num" text-anchor="end">0.5</text><path d="M470 334 H890" stroke="#6e604a" stroke-width=".8"/><path d="M458 50 V334" stroke="#6e604a" stroke-width=".8" stroke-dasharray="1 4"/><path d="M24 358 h10" stroke="#2c2418" stroke-width="1" stroke-dasharray="2 2"/><text x="40.0" y="362.0" class="lbi" text-anchor="start">dashed tick: 1.6 gha, the Earth&#8217;s biocapacity per person in 2018. A global hectare is a hectare of average biological productivity.</text><text x="24.0" y="382.0" class="src" text-anchor="start">Adapted from Global Footprint Network (2022), as Table 6.2 in the textbook. Ranks out of 188 countries.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide embed ac-tool" data-type="embed" style="--accent:#52796F">
+<section class="slide embed ac-tool" data-type="embed" style="--accent:#3f6a68">
   <div class="embed-head">
     <div class="embed-head-text">
       <div class="eyebrow">6.7 · Population &amp; Consumption</div>
@@ -4610,30 +4765,30 @@ window.__deckLiveReady.then(function(live){
     <iframe class="embed-frame" data-src="ecological-footprint-calculator/index.html?embed=1&amp;focus=calc" title="Ecological Footprint Calculator" loading="lazy"></iframe>
   </div>
 </section>
-<section class="slide" data-type="content" style="--accent:#52796F">
+<section class="slide" data-type="content" style="--accent:#3f6a68">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.7 · How Is Population Connected to Consumption?</div>
 <h2 class="heading">I = PAT: Impact = Population × Affluence × Technology</h2>
 <div class="stat-row"><div class="stat-box"><div class="stat-num">32×</div><div class="stat-lbl">the richest billion consume &amp; pollute more than the other 7 billion combined</div></div></div>
-<ul class="bullets"><li>Devised by Holdren and Ehrlich in the 1970s: environmental impact reflects not just how many people exist, but how much each consumes and what technologies they use.</li><li>As fertility falls and economies grow, living standards rise — driving higher consumption per person.</li><li><strong>Ecological footprint:</strong> estimates the environmental impact (land and water area required) related to each person's consumption (resource use) and waste.</li><li><strong>Overshoot:</strong> when resource use exceeds Earth's ability to replenish.</li></ul>
+<ul class="bullets"><li>Devised by Holdren and Ehrlich in the 1970s: environmental impact reflects not just how many people exist, but how much each consumes and what technologies they use.</li><li>As fertility falls and economies grow, living standards rise, driving higher consumption per person.</li><li><strong>Ecological footprint:</strong> estimates the environmental impact (land and water area required) related to each person's consumption (resource use) and waste.</li><li><strong>Overshoot:</strong> when resource use exceeds Earth's ability to replenish.</li></ul>
     </div>
     <div class="bleed-media contain"><img loading="lazy" decoding="async" data-src="media/image19.jpg" alt=""></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide" data-type="content" style="--accent:#52796F">
+<section class="slide" data-type="content" style="--accent:#3f6a68">
   <div class="bleed-grid">
     <div class="bleed-text">
 <div class="eyebrow">6.7 · Is the Problem Overpopulation or Rising Consumption?</div>
-<h2 class="heading">Both Matter — But in Different Ways</h2>
-<ul class="bullets"><li>When countries improve economically, rising standards of living drive higher consumption per person — even as population growth slows.</li><li>A large population of low-consuming people may have less environmental impact than a smaller population of high-consuming people.</li><li>The I = PAT framework weighs the impact of each variable.</li><li><strong>Industrialization:</strong> generally corresponds to higher ecological footprint.</li><li><strong>Sustainability:</strong> meeting current needs without compromising future generations.</li></ul>
+<h2 class="heading">Both Matter, in Different Ways</h2>
+<ul class="bullets"><li>When countries improve economically, rising standards of living drive higher consumption per person, even as population growth slows.</li><li>A large population of low-consuming people may have less environmental impact than a smaller population of high-consuming people.</li><li>The I = PAT framework weighs the impact of each variable.</li><li><strong>Industrialization:</strong> generally corresponds to higher ecological footprint.</li><li><strong>Sustainability:</strong> meeting current needs without compromising future generations.</li></ul>
     </div>
-    <div class="bleed-media cover"><img loading="lazy" decoding="async" data-src="media/image20.jpg" alt=""></div>
+    <div class="bleed-media cover a6-fig"><svg class="a6" viewBox="0 0 560 636" role="img" aria-label="Stacked bars of footprint per person by category for low, middle and high income countries in 1985 and 2012" preserveAspectRatio="xMidYMid meet"><text x="20.0" y="30.0" class="t" text-anchor="start">Footprint per person,</text><text x="20.0" y="52.0" class="t" text-anchor="start">by income group</text><text x="20.0" y="72.0" class="st" text-anchor="start">global hectares; carbon is by far the biggest difference</text><rect x="20" y="88" width="11" height="11" rx="3" fill="#c99a4a"/><text x="36.0" y="98.0" class="ax" text-anchor="start">Cropland</text><rect x="188" y="88" width="11" height="11" rx="3" fill="#a9b36a"/><text x="204.0" y="98.0" class="ax" text-anchor="start">Grazing land</text><rect x="356" y="88" width="11" height="11" rx="3" fill="#4f6e3e"/><text x="372.0" y="98.0" class="ax" text-anchor="start">Forest land</text><rect x="20" y="108" width="11" height="11" rx="3" fill="#3f6a68"/><text x="36.0" y="118.0" class="ax" text-anchor="start">Fishing grounds</text><rect x="188" y="108" width="11" height="11" rx="3" fill="#a43a2a"/><text x="204.0" y="118.0" class="ax" text-anchor="start">Carbon</text><rect x="356" y="108" width="11" height="11" rx="3" fill="#6e4a63"/><text x="372.0" y="118.0" class="ax" text-anchor="start">Built-up land</text><path d="M96.0 136 V556" stroke="#6e604a" stroke-width=".8" stroke-dasharray=""/><text x="96.0" y="572.0" class="ax" text-anchor="middle">0</text><path d="M150.3 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="150.3" y="572.0" class="ax" text-anchor="middle">1</text><path d="M204.6 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="204.6" y="572.0" class="ax" text-anchor="middle">2</text><path d="M258.9 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="258.9" y="572.0" class="ax" text-anchor="middle">3</text><path d="M313.1 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="313.1" y="572.0" class="ax" text-anchor="middle">4</text><path d="M367.4 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="367.4" y="572.0" class="ax" text-anchor="middle">5</text><path d="M421.7 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="421.7" y="572.0" class="ax" text-anchor="middle">6</text><path d="M476.0 136 V556" stroke="#d9c9a6" stroke-width=".8" stroke-dasharray="2 4"/><text x="476.0" y="572.0" class="ax" text-anchor="middle">7</text><text x="84.0" y="190.0" class="lb" text-anchor="end">Low</text><text x="84.0" y="205.0" class="lbi" text-anchor="end">income</text><clipPath id="fpLow2012"><rect x="96" y="152" width="51.6" height="34" rx="8"/></clipPath><g clip-path="url(#fpLow2012)"><rect x="96.0" y="152" width="17.2" height="34" fill="#c99a4a" opacity=".92"/><rect x="112.8" y="152" width="4.7" height="34" fill="#a9b36a" opacity=".92"/><rect x="117.2" y="152" width="19.4" height="34" fill="#4f6e3e" opacity=".92"/><rect x="136.2" y="152" width="2.0" height="34" fill="#3f6a68" opacity=".92"/><rect x="137.8" y="152" width="6.9" height="34" fill="#a43a2a" opacity=".92"/><rect x="144.3" y="152" width="3.7" height="34" fill="#6e4a63" opacity=".92"/></g><text x="155.6" y="174.0" class="ax" text-anchor="start">2012 &#183; <tspan class="num" style="font-size:12px">0.9</tspan></text><clipPath id="fpLow1985"><rect x="96" y="198" width="54.3" height="34" rx="8"/></clipPath><g clip-path="url(#fpLow1985)"><rect x="96.0" y="198" width="15.1" height="34" fill="#c99a4a" opacity=".6"/><rect x="110.7" y="198" width="10.7" height="34" fill="#a9b36a" opacity=".6"/><rect x="121.0" y="198" width="16.7" height="34" fill="#4f6e3e" opacity=".6"/><rect x="137.3" y="198" width="2.6" height="34" fill="#3f6a68" opacity=".6"/><rect x="139.4" y="198" width="9.6" height="34" fill="#a43a2a" opacity=".6"/><rect x="148.7" y="198" width="2.0" height="34" fill="#6e4a63" opacity=".6"/></g><text x="158.3" y="220.0" class="ax" text-anchor="start">1985 &#183; <tspan class="num" style="font-size:12px">1.0</tspan></text><text x="84.0" y="322.0" class="lb" text-anchor="end">Middle</text><text x="84.0" y="337.0" class="lbi" text-anchor="end">income</text><clipPath id="fpMid2012"><rect x="96" y="284" width="129.2" height="34" rx="8"/></clipPath><g clip-path="url(#fpMid2012)"><rect x="96.0" y="284" width="24.3" height="34" fill="#c99a4a" opacity=".92"/><rect x="119.9" y="284" width="10.2" height="34" fill="#a9b36a" opacity=".92"/><rect x="129.7" y="284" width="9.6" height="34" fill="#4f6e3e" opacity=".92"/><rect x="138.9" y="284" width="4.7" height="34" fill="#3f6a68" opacity=".92"/><rect x="143.2" y="284" width="76.9" height="34" fill="#a43a2a" opacity=".92"/><rect x="219.8" y="284" width="5.8" height="34" fill="#6e4a63" opacity=".92"/></g><text x="233.2" y="306.0" class="ax" text-anchor="start">2012 &#183; <tspan class="num" style="font-size:12px">2.4</tspan></text><clipPath id="fpMid1985"><rect x="96" y="330" width="96.6" height="34" rx="8"/></clipPath><g clip-path="url(#fpMid1985)"><rect x="96.0" y="330" width="25.9" height="34" fill="#c99a4a" opacity=".6"/><rect x="121.5" y="330" width="8.5" height="34" fill="#a9b36a" opacity=".6"/><rect x="129.7" y="330" width="15.1" height="34" fill="#4f6e3e" opacity=".6"/><rect x="144.3" y="330" width="4.7" height="34" fill="#3f6a68" opacity=".6"/><rect x="148.7" y="330" width="42.2" height="34" fill="#a43a2a" opacity=".6"/><rect x="190.5" y="330" width="2.6" height="34" fill="#6e4a63" opacity=".6"/></g><text x="200.6" y="352.0" class="ax" text-anchor="start">1985 &#183; <tspan class="num" style="font-size:12px">1.8</tspan></text><text x="84.0" y="454.0" class="lb" text-anchor="end">High</text><text x="84.0" y="469.0" class="lbi" text-anchor="end">income</text><clipPath id="fpHig2012"><rect x="96" y="416" width="340.9" height="34" rx="8"/></clipPath><g clip-path="url(#fpHig2012)"><rect x="96.0" y="416" width="53.1" height="34" fill="#c99a4a" opacity=".92"/><rect x="148.7" y="416" width="13.4" height="34" fill="#a9b36a" opacity=".92"/><rect x="161.7" y="416" width="30.8" height="34" fill="#4f6e3e" opacity=".92"/><rect x="192.1" y="416" width="6.4" height="34" fill="#3f6a68" opacity=".92"/><rect x="198.1" y="416" width="231.7" height="34" fill="#a43a2a" opacity=".92"/><rect x="429.3" y="416" width="8.0" height="34" fill="#6e4a63" opacity=".92"/></g><text x="444.9" y="438.0" class="ax" text-anchor="start">2012 &#183; <tspan class="num" style="font-size:12px">6.3</tspan></text><clipPath id="fpHig1985"><rect x="96" y="462" width="358.8" height="34" rx="8"/></clipPath><g clip-path="url(#fpHig1985)"><rect x="96.0" y="462" width="59.6" height="34" fill="#c99a4a" opacity=".6"/><rect x="155.2" y="462" width="19.9" height="34" fill="#a9b36a" opacity=".6"/><rect x="174.7" y="462" width="39.5" height="34" fill="#4f6e3e" opacity=".6"/><rect x="213.8" y="462" width="14.0" height="34" fill="#3f6a68" opacity=".6"/><rect x="227.4" y="462" width="222.4" height="34" fill="#a43a2a" opacity=".6"/><rect x="449.4" y="462" width="5.8" height="34" fill="#6e4a63" opacity=".6"/></g><text x="462.8" y="484.0" class="ax" text-anchor="start">1985 &#183; <tspan class="num" style="font-size:12px">6.6</tspan></text><text x="237.1" y="248.0" class="lbi" text-anchor="start">In high-income countries the carbon</text><text x="237.1" y="262.0" class="lbi" text-anchor="start">footprint alone is larger than a middle-</text><text x="237.1" y="276.0" class="lbi" text-anchor="start">income person&#8217;s whole footprint.</text><text x="286.0" y="590.0" class="k" text-anchor="middle">global hectares per person</text><text x="20.0" y="614.0" class="src" text-anchor="start">Adapted from World Wildlife Fund, Living Planet Report (2016), via the textbook figure;</text><text x="20.0" y="627.0" class="src" text-anchor="start">segment values read from that figure and approximate.</text></svg></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
-<section class="slide embed ac-tool" data-type="embed" style="--accent:#52796F">
+<section class="slide embed ac-tool" data-type="embed" style="--accent:#3f6a68">
   <div class="embed-head">
     <div class="embed-head-text">
       <div class="eyebrow">6.7 · Population &amp; Consumption</div>
@@ -4646,7 +4801,7 @@ window.__deckLiveReady.then(function(live){
     <iframe class="embed-frame" data-src="ipat-simulator/index.html?embed=1&amp;focus=sim" title="I = PAT Simulator" loading="lazy"></iframe>
   </div>
 </section>
-<section class="slide" data-type="content" id="cando-6" style="--accent:#40916C">
+<section class="slide" data-type="content" id="cando-6" style="--accent:#4f6e3e">
   <div class="bleed-grid">
     <div class="bleed-text">
       <div class="eyebrow">6.8 &middot; What Can I Do?</div>
@@ -4796,12 +4951,12 @@ window.__deckLiveReady.then(function(live){
   draw(); describe();
 })();
 </script>
-<section class="slide" data-type="grid" style="--accent:#2D6A4F">
+<section class="slide" data-type="grid" style="--accent:#2e4a6b">
   <div class="slide-inner col">
     <div class="eyebrow">Chapter 6 · Key Concepts</div>
     <h2 class="heading">Human Population</h2>
     
-    <div class="grid cols-4"><div class="gcard"><div class="gcard-head">Total Fertility Rate (TFR)</div><div class="gcard-desc">Average number of children a woman would have over her lifetime.</div></div><div class="gcard"><div class="gcard-head">Replacement Fertility</div><div class="gcard-desc">TFR of 2.1 — population neither grows nor declines.</div></div><div class="gcard"><div class="gcard-head">Carrying Capacity</div><div class="gcard-desc">Maximum population an environment can sustainably support.</div></div><div class="gcard"><div class="gcard-head">Demographic Transition</div><div class="gcard-desc">Decrease in birth and death rates linked to development.</div></div><div class="gcard"><div class="gcard-head">Mortality Transition</div><div class="gcard-desc">Death rates fall while birth rates stay high → rapid growth.</div></div><div class="gcard"><div class="gcard-head">Demographic Window</div><div class="gcard-desc">Workforce-dominated age structure that enables economic growth.</div></div><div class="gcard"><div class="gcard-head">I = PAT</div><div class="gcard-desc">Impact = Population × Affluence × Technology.</div></div><div class="gcard"><div class="gcard-head">Ecological Footprint</div><div class="gcard-desc">Land/water area required to support a person's consumption and waste.</div></div></div>
+    <div class="grid cols-4"><div class="gcard"><div class="gcard-head">Total Fertility Rate (TFR)</div><div class="gcard-desc">Average number of children a woman would have over her lifetime.</div></div><div class="gcard"><div class="gcard-head">Replacement Fertility</div><div class="gcard-desc">At a TFR of 2.1, population neither grows nor declines.</div></div><div class="gcard"><div class="gcard-head">Carrying Capacity</div><div class="gcard-desc">Maximum population an environment can sustainably support.</div></div><div class="gcard"><div class="gcard-head">Demographic Transition</div><div class="gcard-desc">Decrease in birth and death rates linked to development.</div></div><div class="gcard"><div class="gcard-head">Mortality Transition</div><div class="gcard-desc">Death rates fall while birth rates stay high → rapid growth.</div></div><div class="gcard"><div class="gcard-head">Demographic Window</div><div class="gcard-desc">Workforce-dominated age structure that enables economic growth.</div></div><div class="gcard"><div class="gcard-head">I = PAT</div><div class="gcard-desc">Impact = Population × Affluence × Technology.</div></div><div class="gcard"><div class="gcard-head">Ecological Footprint</div><div class="gcard-desc">Land/water area required to support a person's consumption and waste.</div></div></div>
   </div>
   <div class="footer">© 2023 W. W. Norton &amp; Company, Inc.</div>
 </section>
@@ -4820,7 +4975,7 @@ window.__deckLiveReady.then(function(live){
 
 <div class="menu" id="menu">
   <button class="menu-close" onclick="toggleMenu(false)" aria-label="Close menu">&times;</button>
-  <h3>Chapter 6 &mdash; Jump to a slide</h3>
+  <h3>Chapter 6 &middot; Jump to a slide</h3>
   <div class="menu-grid"><button class="menu-item" data-go="0"><span class="menu-num">1</span>Title</button><button class="menu-item" data-go="1"><span class="menu-num">2</span>Outline</button><button class="menu-item" data-go="2"><span class="menu-num">3</span>Announcements</button><button class="menu-item" data-go="3"><span class="menu-num">4</span>Introduction</button><button class="menu-item" data-go="4"><span class="menu-num">5</span>Disclaimer</button><button class="menu-item" data-go="5"><span class="menu-num">6</span>6.1 ▶ World Population</button><button class="menu-item" data-go="6"><span class="menu-num">7</span>6.1 Population Predictions</button><button class="menu-item" data-go="7"><span class="menu-num">8</span>6.1 Population Crashes</button><button class="menu-item" data-go="8"><span class="menu-num">9</span>6.2 TFR &amp; Carrying Capacity</button><button class="menu-item" data-go="9"><span class="menu-num">10</span>6.2 Carrying Capacity Costs</button><button class="menu-item" data-go="10"><span class="menu-num">11</span>6.4 Demographic Transition</button><button class="menu-item" data-go="11"><span class="menu-num">12</span>6.4 Three Phases</button><button class="menu-item" data-go="12"><span class="menu-num">13</span>6.4 DTM Model</button><button class="menu-item" data-go="13"><span class="menu-num">14</span>6.4 Five Countries</button><button class="menu-item" data-go="14"><span class="menu-num">15</span>6.4 ▶ Transition Chart</button><button class="menu-item" data-go="15"><span class="menu-num">16</span>6.4 ▶ DTM Explorer</button><button class="menu-item" data-go="16"><span class="menu-num">17</span>6.5 The Baby Boom</button><button class="menu-item" data-go="17"><span class="menu-num">18</span>6.5 Urbanization, Health, Education</button><button class="menu-item" data-go="18"><span class="menu-num">19</span>6.6 Empowering Women</button><button class="menu-item" data-go="19"><span class="menu-num">20</span>6.6 ▶ Game: Build a Nation</button><button class="menu-item" data-go="20"><span class="menu-num">21</span>6.7 Ecological Footprint</button><button class="menu-item" data-go="21"><span class="menu-num">22</span>6.7 ▶ Footprint Calculator</button><button class="menu-item" data-go="22"><span class="menu-num">23</span>6.7 I = PAT</button><button class="menu-item" data-go="23"><span class="menu-num">24</span>6.7 Overpopulation vs Consumption</button><button class="menu-item" data-go="24"><span class="menu-num">25</span>6.7 ▶ IPAT Simulator</button><button class="menu-item" data-go="25"><span class="menu-num">26</span>6.8 What Can I Do?</button><button class="menu-item" data-go="26"><span class="menu-num">27</span>Key Concepts</button></div>
 </div>
 
@@ -4831,7 +4986,7 @@ window.__deckLiveReady.then(function(live){
 if(!window.__deckLiveReady){
   window.__deckLiveReady = new Promise(function(res){ window.__deckLiveResolve = res; });
 }
-const slides = Array.from(document.querySelectorAll('.slide'));
+const slides = Array.from(document.querySelectorAll('.slide')).filter(s => !s.closest('.sp-pop'));   // slides inside a pop-up are not deck slides
 let cur = 0;
 const progress = document.getElementById('progress');
 const counter  = document.getElementById('counter');
@@ -4872,19 +5027,28 @@ function show(i, back){
   counter.textContent = (cur+1)+' / '+slides.length;
   location.hash = 'slide-'+(cur+1);
 }
+// A bespoke slide may claim a clicker press by defining s.__deckNext / s.__deckPrev
+// and returning true (e.g. a host-run game that reveals and advances on the clicker).
+// Slides without them are unaffected.
 function next(){
   const s = slides[cur], n = stageItems(s).length;
+  if(typeof s.__deckNext === 'function' && s.__deckNext()) return;
   if(n){ const k = stageShown(s); if(k < n){ setStage(s, k + 1); return; } }
   show(cur+1);
 }
 function prev(){
   const s = slides[cur];
+  if(typeof s.__deckPrev === 'function' && s.__deckPrev()) return;
   if(stageItems(s).length){ const k = stageShown(s); if(k > 0){ setStage(s, k - 1); return; } }
   show(cur-1, true);
 }
 
 document.addEventListener('keydown', e=>{
   if(menu.classList.contains('open')){ if(e.key==='Escape') toggleMenu(false); return; }
+  // let focused form fields keep their keys (typing, sliders), and let Space activate a focused button
+  const tg = e.target;
+  if(tg && tg.closest && tg.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+  if(e.key===' ' && tg && tg.closest && tg.closest('button, [role="button"], a[href]')) return;
   switch(e.key){
     case 'ArrowRight': case 'PageDown': case ' ': e.preventDefault(); next(); break;
     case 'ArrowLeft':  case 'PageUp': e.preventDefault(); prev(); break;
@@ -4971,11 +5135,22 @@ show(start);
   function localBackend(){
     // same-origin, cross-tab fallback (also used for preview / offline).
     // Single browser = no contention, so everything lives in one localStorage doc.
+    // It also enforces Firestore's no-nested-arrays rule, because a slide tested only
+    // in local mode would otherwise ship a payload that Firestore silently rejects.
+    const noNested = (v, path, inArr) => {
+      if(Array.isArray(v)){
+        if(inArr) throw new Error('nested array at '+path+' — Firestore rejects these');
+        v.forEach((x,i)=>noNested(x, path+'['+i+']', true));
+      } else if(v && typeof v==='object'){
+        for(const k in v) noNested(v[k], path?path+'.'+k:k, false);
+      }
+    };
     const subs = {};                       // 'coll:id' -> [thunk,...]
     const sk = (coll,id) => 'iv:'+coll+':'+id;
     const key = (coll,id) => coll+':'+id;
     const read = (coll,id) => { try{ return JSON.parse(localStorage.getItem(sk(coll,id))||'{}'); }catch(e){ return {}; } };
-    const write = (coll,id,d) => localStorage.setItem(sk(coll,id), JSON.stringify(d));
+    const write = (coll,id,d) => { noNested(d, coll+'/'+id, false);
+      localStorage.setItem(sk(coll,id), JSON.stringify(d)); };
     const emit = (coll,id) => (subs[key(coll,id)]||[]).forEach(t=>t());
     const on = (coll,id,thunk) => { (subs[key(coll,id)]=subs[key(coll,id)]||[]).push(thunk); thunk(); return ()=>{}; };
     function applyInc(target,obj){
@@ -4996,6 +5171,7 @@ show(start);
       bump(coll,id,k,delta){ merge(coll,id,{counts:{[k]:{__inc:(delta===undefined?1:delta)}}}); },
       reset(coll,id){ const d=read(coll,id); d.counts={}; write(coll,id,d); emit(coll,id); },
       subscribeDoc(coll,id,cb){ return on(coll,id, ()=>cb(read(coll,id))); },
+      subscribeMain(coll,id,cb){ return on(coll,id, ()=>cb(read(coll,id))); },
       setDoc(coll,id,obj){ write(coll,id, applyInc({},obj)); emit(coll,id); },
       mergeDoc:merge,
       mergeDocShard:merge,
@@ -5033,6 +5209,8 @@ show(start);
         bump(coll,id,key,delta){ return fsMod.setDoc(ref(coll,shardName(id,myShard)), {counts:{[key]:fsMod.increment(delta===undefined?1:delta)}}, {merge:true}); },
         reset(coll,id){ return resetAll(coll,id,{counts:{}}); },
         subscribeDoc:multiSub,
+        // main doc only (no shards): for players who never need the other players' writes
+        subscribeMain(coll,id,cb){ return fsMod.onSnapshot(ref(coll,id), s=>cb(s.data()||{})); },
         setDoc:resetAll,
         mergeDoc(coll,id,obj){ return fsMod.setDoc(ref(coll,id), obj, {merge:true}); },
         mergeDocShard(coll,id,obj){ return fsMod.setDoc(ref(coll,shardName(id,myShard)), obj, {merge:true}); },
@@ -5070,9 +5248,9 @@ show(start);
     myVote = (myVote===null||myVote==='') ? null : parseInt(myVote,10);
 
     function render(counts){
-      let total=0; for(let i=0;i<n;i++) total+=(counts[i]||0);
+      let total=0; for(let i=0;i<n;i++) total+=Math.max(0,counts[i]||0);   // clamp: a re-vote after a Reset can decrement a cleared count
       opts.forEach(function(b,i){
-        const c=counts[i]||0, pct=total?Math.round(c/total*100):0;
+        const c=Math.max(0,counts[i]||0), pct=total?Math.round(c/total*100):0;
         b.querySelector('.poll-opt-fill').style.width=(total?c/total*100:0)+'%';
         b.querySelector('.poll-opt-count').textContent=c+(c===1?' vote':' votes');
         b.querySelector('.poll-opt-pct').textContent=pct+'%';
@@ -5424,7 +5602,7 @@ show(start);
         hintEl.textContent = state.game ? 'Roll as many times as you like. Pick a new game to reset.' : 'Choose a game to begin.';
       } else {
         hintEl.textContent = !state.game ? 'Waiting for the instructor to choose a game…'
-          : (myVote!==null ? 'Your pick is locked in — watch the class results and rolls update live.'
+          : (myVote!==null ? 'Your pick is locked in. Watch the class results and rolls update live.'
                            : 'Tap your prediction below.');
       }
     }
@@ -5472,9 +5650,9 @@ show(start);
 
     function render(){
       const counts=state.counts||{}, released=!!state.released;
-      let total=0; for(let i=0;i<n;i++) total+=(counts[i]||0);
+      let total=0; for(let i=0;i<n;i++) total+=Math.max(0,counts[i]||0);   // clamp: a re-vote after a Reset can decrement a cleared count
       opts.forEach(function(b,i){
-        const c=counts[i]||0, pct=total?Math.round(c/total*100):0;
+        const c=Math.max(0,counts[i]||0), pct=total?Math.round(c/total*100):0;
         b.querySelector('.poll-opt-fill').style.width=(released&&total?c/total*100:0)+'%';
         b.querySelector('.poll-opt-count').textContent=c+(c===1?' vote':' votes');
         b.querySelector('.poll-opt-pct').textContent=pct+'%';
@@ -5497,13 +5675,13 @@ show(start);
       if(HOST){
         releaseBtn.textContent = released ? 'Hide results' : 'Release results';
         hintEl.textContent = released ? 'Results are on every screen.'
-          : (total+' secret ballot'+(total===1?'':'s')+' in — release when the class is ready.');
+          : (total+' secret ballot'+(total===1?'':'s')+' in. Release when the class is ready.');
       } else if(released){
         hintEl.textContent = 'The results are in!';
       } else if(myVote!==null){
         hintEl.textContent = 'Your vote is locked in. Results stay secret until your instructor releases them…';
       } else {
-        hintEl.textContent = 'Click your answer — votes stay secret until the instructor releases the results.';
+        hintEl.textContent = 'Select your answer. Votes stay secret until the instructor releases the results.';
       }
     }
 
@@ -6326,11 +6504,21 @@ show(start);
     });
     if(ENTRY && !mine) submitBtn.disabled = true;   // type every answer before locking in
 
+    const submitLabel=submitBtn.textContent, hintLabel=hintEl.textContent;
+    let lastN=0;
+    // the host's Reset clears the class tally; a student who had locked in sees the count fall to zero and may answer again
+    function unlockAfterReset(){
+      mine=null; try{ localStorage.removeItem(doneKey); }catch(e){}
+      ranges.forEach(function(r){ r.disabled=false; });
+      submitBtn.textContent=submitLabel; hintEl.textContent=hintLabel;
+      submitBtn.disabled = ENTRY ? !allFilled() : (BUDGET ? sumRanges()<=0 : false);
+      updateBudget();
+    }
     function lockIfDone(){
       if(!mine) return;
       ranges.forEach(function(r,i){ if(mine[i]!==undefined){ r.value=mine[i]; if(nums[i]) nums[i].textContent=mine[i]; } r.disabled=true; });
       submitBtn.disabled=true; submitBtn.textContent='Locked in ✓';
-      hintEl.textContent='Your guesses are in — the class distribution is on the instructor’s screen.';
+      hintEl.textContent='Your estimate is in. The class distribution is on the instructor’s screen.';
       updateBudget();
     }
     updateBudget();
@@ -6347,6 +6535,7 @@ show(start);
         cat.n+=cnt; cat.sum+=v*cnt; cat.vals.push([v,cnt]);
       });
       totalEl.textContent = perCat[0] ? perCat[0].n : 0;
+      { const n0 = perCat[0] ? perCat[0].n : 0; if(!HOST && mine && lastN>0 && n0===0) unlockAfterReset(); lastN = n0; }
       if(!HOST) return;
       // AX = axis maximum, BINW = histogram bin width. Fixed at GMAX for sliders;
       // for ENTRY mode it grows/shrinks to fit the largest guess (and, once the
@@ -6380,8 +6569,10 @@ show(start);
         let statsTxt='no guesses yet';
         if(cat.n){
           cat.vals.sort(function(a,b){return a[0]-b[0];});
-          let med=0, seen=0, half=(cat.n+1)/2;
-          for(const [v,cnt] of cat.vals){ seen+=cnt; if(seen>=half){ med=v; break; } }
+          // median: average the two middle guesses when the count is even (10 and 20 -> 15)
+          let lo=null, hi=null, seen=0; const kLo=Math.floor((cat.n-1)/2), kHi=Math.floor(cat.n/2);
+          for(const [v,cnt] of cat.vals){ if(lo===null && seen+cnt>kLo) lo=v; if(seen+cnt>kHi){ hi=v; break; } seen+=cnt; }
+          const med=(lo+hi)/2;
           statsTxt='n='+cat.n+' · median '+FMT(med)+' · mean '+FMT(cat.sum/cat.n);
         }
         sec.querySelectorAll('[data-gu-stats="'+c+'"]').forEach(function(e){ e.textContent=statsTxt; });
@@ -6439,7 +6630,7 @@ show(start);
     if(HOST){
       sec.classList.add('host');
       studentBox.hidden=true; hostBox.hidden=false;
-      hintEl.textContent='Live distributions — students guess on their own screens.';
+      hintEl.textContent='Live distributions. Students submit on their own screens.';
       resetBtn.hidden=false;
       resetBtn.addEventListener('click', function(){
         if(confirm('Reset all guesses for this question?')) backend.reset('polls', id);
@@ -6594,6 +6785,8 @@ show(start);
 
   // ---- wire each ranking slide ---------------------------------------------
   // Each student contributes one key per item: "<itemIdx>_<rankPos>" (sharded).
+  // Rich mode (data-rk-rich): the host's reveal is a broadcast `released` flag on
+  // the main doc, and every screen switches to an animated results board.
   rankings.forEach(function(sec){
     const id=sec.dataset.rkId;
     const list=sec.querySelector('[data-rk-list]');
@@ -6602,13 +6795,18 @@ show(start);
     const submitBtn=sec.querySelector('[data-rk-submit]');
     const resetBtn=sec.querySelector('[data-rk-reset]');
     const revealBtn=sec.querySelector('[data-rk-revealbtn]');
+    const replayBtn=sec.querySelector('[data-rk-replay]');
     const noteEl=sec.querySelector('[data-rk-note]');
+    const resEl=sec.querySelector('[data-rk-res]');
     let items=Array.from(list.querySelectorAll('.rk-item'));
     const N=items.length;
     const labels=items.map(it=>it.querySelector('.rk-name').textContent);
     const answer = sec.dataset.rkAnswer ? JSON.parse(sec.dataset.rkAnswer) : null;
     const values = sec.dataset.rkValues ? JSON.parse(sec.dataset.rkValues) : null;
+    const rich = (sec.dataset.rkRich && answer) ? JSON.parse(sec.dataset.rkRich) : null;
     sec.addEventListener('keydown', e=>{ if(navKeys.indexOf(e.key)>-1) e.stopPropagation(); });
+    const WAIT_HOST='Your ranking is in. The class consensus is on the instructor’s screen.';
+    const WAIT_RICH='Your ranking is in. The real answer appears when your instructor reveals it.';
 
     function relabelRanks(){
       Array.from(list.querySelectorAll('.rk-item')).forEach(function(it,p){
@@ -6623,79 +6821,240 @@ show(start);
       relabelRanks();
     }
 
-    const doneKey='rk-done:'+id;
-    let done = localStorage.getItem(doneKey)==='1';
+    const doneKey='rk-done:'+id, mineKey='rk-mine:'+id;
+    let done=false, mine=null;
+    try{ done = localStorage.getItem(doneKey)==='1'; }catch(e){}
+    try{ const m=JSON.parse(localStorage.getItem(mineKey)||'null'); if(Array.isArray(m)&&m.length===N) mine=m; }catch(e){}
 
-    function render(counts){
-      // average rank per item across the class
+    // per-item tallies: at[i][p] = students who put item i at place p (1-based)
+    function tally(counts){
+      const at=[]; for(let i=0;i<N;i++) at.push(new Array(N+1).fill(0));
       const sum=new Array(N).fill(0), cnt=new Array(N).fill(0);
-      Object.keys(counts).forEach(function(k){
+      Object.keys(counts||{}).forEach(function(k){
         const m=k.match(/^(\d+)_(\d+)$/); if(!m) return;
         const i=+m[1], p=+m[2], c=counts[k]||0;
-        if(i>=N||p<1||p>N) return;
-        sum[i]+=p*c; cnt[i]+=c;
+        if(i>=N||p<1||p>N||c<=0) return;
+        at[i][p]+=c; sum[i]+=p*c; cnt[i]+=c;
       });
-      const responded = cnt.length? Math.max.apply(null,cnt) : 0;
-      totalEl.textContent=responded;
-      if(!HOST) return;
-      // sort items by average rank ascending (rank 1 = top)
-      const order=[]; for(let i=0;i<N;i++) order.push({i:i, avg: cnt[i]? sum[i]/cnt[i] : 999});
+      const avg=sum.map((s,i)=>cnt[i]? s/cnt[i] : null);
+      const order=[]; for(let i=0;i<N;i++) order.push({i:i, avg: avg[i]===null? 999 : avg[i]});
       order.sort((a,b)=> a.avg-b.avg || a.i-b.i);
+      const cons=new Array(N); order.forEach((o,p)=>cons[o.i]=p+1);
+      return {at:at, avg:avg, cnt:cnt, n: cnt.length? Math.max.apply(null,cnt) : 0, order:order, cons:cons};
+    }
+
+    function render(counts){
+      const t=tally(counts);
+      totalEl.textContent=t.n;
+      if(!HOST) return;
       const byIdx={}; Array.from(list.querySelectorAll('.rk-item')).forEach(it=>byIdx[it.dataset.idx]=it);
-      order.forEach(function(o){
+      t.order.forEach(function(o){
         const it=byIdx[o.i]; list.appendChild(it);
         let avgEl=it.querySelector('.rk-avg');
         if(!avgEl){ avgEl=document.createElement('span'); avgEl.className='rk-avg';
           it.insertBefore(avgEl, it.querySelector('.rk-val')); }
-        avgEl.textContent = cnt[o.i] ? ('avg '+ (sum[o.i]/cnt[o.i]).toFixed(1)) : '—';
+        avgEl.textContent = t.cnt[o.i] ? ('avg '+ t.avg[o.i].toFixed(1)) : '·';
       });
       relabelRanks();
     }
 
+    // ── rich results board ──────────────────────────────────────────────
+    const trueRank=new Array(N); if(answer) answer.forEach((idx,p)=>trueRank[idx]=p+1);
+    let unit = rich ? rich.units[0].key : null;
+    const escH = s=>String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fmtN = (v,r)=>{ r=+r||1; const x=Math.round(v/r)*r; return x.toLocaleString('en-US',{maximumFractionDigits: r<1? (String(r).split('.')[1]||'').length : 0}); };   // round:0 means whole numbers
+    function unitOf(){ return rich.units.find(u=>u.key===unit) || rich.units[0]; }
+    function shown(i){ const u=unitOf(); return fmtN(rich.amt[i]*u.factor, u.round); }
+    const pct = x=> Math.round(x*100)+'%';
+    const placeWord = p=> '#'+p;
+    let timers=[];
+    function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+
+    function calloutsHtml(t){
+      if(!t.n) return '';
+      // biggest surprise: the item whose average place is farthest from the truth
+      let sI=0, sD=-1;
+      for(let i=0;i<N;i++){ if(t.avg[i]===null) continue; const d=Math.abs(t.avg[i]-trueRank[i]); if(d>sD){ sD=d; sI=i; } }
+      // best read: the highest share placed exactly right
+      let bI=0, bS=-1;
+      for(let i=0;i<N;i++){ const s=t.cnt[i]? t.at[i][trueRank[i]]/t.cnt[i] : 0; if(s>bS){ bS=s; bI=i; } }
+      let exact=0, near=0;
+      for(let i=0;i<N;i++){ const r=trueRank[i]; exact+=t.at[i][r]; near+=t.at[i][r]+(r>1?t.at[i][r-1]:0)+(r<N?t.at[i][r+1]:0); }
+      exact/=t.n; near/=t.n;
+      const sAvg=t.avg[sI], dir = sAvg>trueRank[sI] ? 'lower' : 'higher';
+      const c1 = sD<0.75
+        ? '<b>No big surprises.</b> The class put every item within one place of the truth, on average.'
+        : '<b>'+escH(labels[sI])+'</b>: the class put it at about #'+sAvg.toFixed(1)+' on average, far '+dir+' than its real place, #'+trueRank[sI]+'.';
+      const c2 = '<b>'+pct(bS)+'</b> of the class put <b>'+escH(labels[bI])+'</b> at #'+trueRank[bI]+', exactly right.';
+      const c3 = 'A typical student put <b>'+exact.toFixed(1)+' of '+N+'</b> in exactly the right place, and <b>'+near.toFixed(1)+'</b> within one place.';
+      return '<div class="rk-calls">'
+        +'<div class="rk-call surprise"><div class="rk-call-h">Biggest surprise</div><div>'+c1+'</div></div>'
+        +'<div class="rk-call good"><div class="rk-call-h">What the class got right</div><div>'+c2+'</div></div>'
+        +'<div class="rk-call score"><div class="rk-call-h">Class score</div><div>'+c3+'</div></div></div>';
+    }
+
+    function boardHtml(t){
+      const u=unitOf(), maxA=Math.max.apply(null, rich.amt);
+      const haveClass=t.n>0, youCol=(!HOST && mine);
+      let myExact=0;
+      if(youCol) mine.forEach((idx,p)=>{ if(trueRank[idx]===p+1) myExact++; });
+      let h='<div class="rk-res-top">';
+      if(youCol) h+='<div class="rk-you-head">You put <b>'+myExact+' of '+N+'</b> in exactly the right place.</div>';
+      else h+='<div class="rk-res-kicker">The real ranking'+(haveClass?' and how the class did':'')+'</div>';
+      if(rich.units.length>1){
+        h+='<div class="rk-units" role="group" aria-label="Units">'+rich.units.map(x=>
+          '<button type="button" data-rk-unit="'+escH(x.key)+'"'+(x.key===unit?' class="on"':'')+'>'+escH(x.label)+'</button>').join('')+'</div>';
+      }
+      h+='</div>';
+      if(rich.gnames.length){
+        h+='<div class="rk-legend">'+rich.gnames.map((g,k)=>'<span><i class="g'+k+'"></i>'+escH(g)+'</span>').join('')+'</div>';
+      }
+      h+='<div class="rk-grid'+(haveClass?'':' noclass')+(youCol?' you':'')+'">';
+      h+='<div class="rk-gh">Real</div><div class="rk-gh">'+escH(u.head)+'</div>';
+      if(youCol) h+='<div class="rk-gh c">You</div>';
+      if(haveClass) h+='<div class="rk-gh c">Class put it</div><div class="rk-gh">Exactly right <span class="rk-gh-sub">how the class spread it, #1 to #'+N+'</span></div>';
+      answer.forEach(function(idx,p){
+        const r=p+1, d=((N-r)*0.62 + (r===1?0.9:0)).toFixed(2);
+        const w=Math.max(1.5, rich.amt[idx]/maxA*100).toFixed(1);
+        const g=rich.grp[idx], tag=rich.tags[idx];
+        h+='<div class="rk-r rk-rn" style="--d:'+d+'s"><span>'+r+'</span></div>';
+        h+='<div class="rk-r rk-rb" style="--d:'+d+'s"><div class="rk-rname">'+escH(labels[idx])+(tag?' <small>('+escH(tag)+')</small>':'')+'</div>'
+          +'<div class="rk-bar"><i class="g'+(g<0?'x':g)+'" style="--w:'+w+'%"></i><b data-rk-num="'+idx+'">'+shown(idx)+'</b><em>'+escH(u.suffix)+'</em></div></div>';
+        if(youCol){
+          const yp=mine.indexOf(idx)+1, off=Math.abs(yp-r);
+          h+='<div class="rk-r rk-rc '+(off===0?'ok':off<=2?'near':'far')+'" style="--d:'+d+'s"><span>#'+yp+'</span>'
+            +'<small>'+(off===0?'✓ right':(yp>r?'▼ '+off+' too low':'▲ '+off+' too high'))+'</small></div>';
+        }
+        if(haveClass){
+          const cp=t.cons[idx], off=Math.abs(cp-r);
+          h+='<div class="rk-r rk-rc '+(off===0?'ok':off<=2?'near':'far')+'" style="--d:'+d+'s"><span>#'+cp+'</span>'
+            +'<small>'+(off===0?'✓ right':(cp>r?'▼ '+off+' too low':'▲ '+off+' too high'))+'</small></div>';
+          const n=t.cnt[idx]||0, ex=n? t.at[idx][r]/n : 0;
+          let strip='';
+          for(let q=1;q<=N;q++){
+            const sh=n? t.at[idx][q]/n : 0;
+            strip+='<span class="'+(q===r?'hit':'')+'" style="--a:'+Math.min(1, 0.08+sh*1.6).toFixed(2)+'" title="'+pct(sh)+' put it #'+q+'"></span>';
+          }
+          h+='<div class="rk-r rk-rx" style="--d:'+d+'s"><b>'+pct(ex)+'</b><div class="rk-strip">'+strip+'</div></div>';
+        }
+      });
+      h+='</div>';
+      h+='<div class="rk-r rk-callwrap" style="--d:'+((N-1)*0.62+1.6).toFixed(2)+'s">'+calloutsHtml(t)+'</div>';
+      return h;
+    }
+
+    function countUp(){
+      // tick each bar's number up from zero in step with its row's entrance
+      const u=unitOf();
+      resEl.querySelectorAll('[data-rk-num]').forEach(function(el){
+        const idx=+el.dataset.rkNum, target=rich.amt[idx]*u.factor;
+        const delay=parseFloat(getComputedStyle(el.closest('.rk-r')).getPropertyValue('--d'))*1000||0;
+        el.textContent=fmtN(0,u.round);
+        timers.push(setTimeout(function(){
+          const t0=performance.now(), dur=900;
+          (function step(now){
+            const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+            el.textContent=fmtN(target*e, u.round);
+            if(k<1) requestAnimationFrame(step); else el.textContent=fmtN(target,u.round);
+          })(t0);
+        }, delay+120));
+      });
+    }
+
+    let revealed=false, lastT=null;
+    function showBoard(animate){
+      clearTimers();
+      resEl.innerHTML=boardHtml(lastT||tally({}));
+      resEl.classList.toggle('anim', !!animate);
+      if(animate) countUp();
+      resEl.querySelectorAll('[data-rk-unit]').forEach(b=>b.addEventListener('click', function(){
+        unit=b.dataset.rkUnit; showBoard(false);
+      }));
+    }
+    function setRevealed(on, animate){
+      revealed=on;
+      sec.classList.toggle('rk-revealed', on);
+      list.hidden=on; resEl.hidden=!on;
+      if(noteEl) noteEl.hidden=!on;
+      if(on) showBoard(animate); else { clearTimers(); resEl.innerHTML=''; }
+      if(HOST){
+        revealBtn.textContent=on?'Hide answer':'Reveal answer'; revealBtn.classList.toggle('on',on);
+        if(replayBtn) replayBtn.hidden=!on;
+        hintEl.textContent = on ? 'The answer is on every screen.' : 'Live consensus ranking. Students order on their own screens.';
+      } else {
+        submitBtn.hidden=on;
+        if(on) hintEl.textContent = mine ? 'Your placements are in the “You” column.' : (done ? 'Here is the real ranking.' : 'Here is the real ranking.');
+        else hintEl.textContent = done ? WAIT_RICH : sec.dataset.rkPrompt;
+      }
+    }
+
     if(HOST){
       sec.classList.add('host');
-      hintEl.textContent='Live consensus ranking — students order on their own screens.';
+      hintEl.textContent='Live consensus ranking. Students order on their own screens.';
       resetBtn.hidden=false;
-      resetBtn.addEventListener('click', function(){ if(confirm('Reset all rankings for this question?')) backend.reset('polls', id); });
+      resetBtn.addEventListener('click', function(){
+        if(!confirm('Reset all rankings for this question?')) return;
+        if(rich) backend.setDoc('polls', id, {counts:{}, released:false}); else backend.reset('polls', id);
+      });
       if(revealBtn && answer){
-        revealBtn.hidden=false; let shown=false;
-        revealBtn.addEventListener('click', function(){
-          shown=!shown;
-          revealBtn.textContent=shown?'Hide answer':'Reveal answer'; revealBtn.classList.toggle('on',shown);
-          const byIdx={}; Array.from(list.querySelectorAll('.rk-item')).forEach(it=>byIdx[it.dataset.idx]=it);
-          if(shown){
-            answer.forEach(function(idx){ const it=byIdx[idx]; list.appendChild(it); it.classList.add('correct');
-              const v=it.querySelector('[data-rk-val]');
-              if(values && values[idx]){ v.textContent=values[idx]; v.hidden=false; } });
-            relabelRanks();
-            if(noteEl) noteEl.hidden=false;
-          } else {
-            Array.from(list.querySelectorAll('.rk-item')).forEach(function(it){ it.classList.remove('correct');
-              const v=it.querySelector('[data-rk-val]'); v.hidden=true; });
-            render(lastCounts); if(noteEl) noteEl.hidden=true;
-          }
-        });
+        revealBtn.hidden=false;
+        if(rich){
+          revealBtn.addEventListener('click', ()=> backend.mergeDoc('polls', id, {released:!revealed}));
+          if(replayBtn) replayBtn.addEventListener('click', ()=> showBoard(true));
+        } else {
+          let shownA=false;
+          revealBtn.addEventListener('click', function(){
+            shownA=!shownA;
+            revealBtn.textContent=shownA?'Hide answer':'Reveal answer'; revealBtn.classList.toggle('on',shownA);
+            const byIdx={}; Array.from(list.querySelectorAll('.rk-item')).forEach(it=>byIdx[it.dataset.idx]=it);
+            if(shownA){
+              answer.forEach(function(idx){ const it=byIdx[idx]; list.appendChild(it); it.classList.add('correct');
+                const v=it.querySelector('[data-rk-val]');
+                if(values && values[idx]){ v.textContent=values[idx]; v.hidden=false; } });
+              relabelRanks();
+              if(noteEl) noteEl.hidden=false;
+            } else {
+              Array.from(list.querySelectorAll('.rk-item')).forEach(function(it){ it.classList.remove('correct');
+                const v=it.querySelector('[data-rk-val]'); v.hidden=true; });
+              render(lastCounts); if(noteEl) noteEl.hidden=true;
+            }
+          });
+        }
       }
     } else {
+      sec.dataset.rkPrompt=hintEl.textContent;
       items.forEach(function(it){
-        it.querySelector('[data-rk-up]').addEventListener('click', function(){ if(!done) move(it,-1); });
-        it.querySelector('[data-rk-down]').addEventListener('click', function(){ if(!done) move(it,1); });
+        it.querySelector('[data-rk-up]').addEventListener('click', function(){ if(!done && !revealed) move(it,-1); });
+        it.querySelector('[data-rk-down]').addEventListener('click', function(){ if(!done && !revealed) move(it,1); });
       });
+      if(mine){ const byIdx={}; items.forEach(it=>byIdx[it.dataset.idx]=it); mine.forEach(i=>{ if(byIdx[i]) list.appendChild(byIdx[i]); }); }
       if(done){ list.classList.add('locked'); submitBtn.disabled=true; submitBtn.textContent='Locked in ✓';
-        hintEl.textContent='Your ranking is in — the class consensus is on the instructor’s screen.'; }
+        hintEl.textContent= rich ? WAIT_RICH : WAIT_HOST; }
       submitBtn.addEventListener('click', function(){
-        if(done) return;
-        Array.from(list.querySelectorAll('.rk-item')).forEach(function(it,p){
-          backend.bump('polls', id, it.dataset.idx+'_'+(p+1));
-        });
-        done=true; localStorage.setItem(doneKey,'1'); list.classList.add('locked');
+        if(done || revealed) return;
+        const ord=Array.from(list.querySelectorAll('.rk-item')).map(it=>+it.dataset.idx);
+        ord.forEach(function(idx,p){ backend.bump('polls', id, idx+'_'+(p+1)); });
+        done=true; mine=ord;
+        try{ localStorage.setItem(doneKey,'1'); localStorage.setItem(mineKey, JSON.stringify(ord)); }catch(e){}
+        list.classList.add('locked');
         submitBtn.disabled=true; submitBtn.textContent='Locked in ✓';
-        hintEl.textContent='Your ranking is in — the class consensus is on the instructor’s screen.';
+        hintEl.textContent= rich ? WAIT_RICH : WAIT_HOST;
       });
     }
     let lastCounts={};
     relabelRanks();
-    backend.subscribe('polls', id, function(counts){ lastCounts=counts; render(counts); });
+    if(rich){
+      backend.subscribeDoc('polls', id, function(d){
+        d=d||{}; lastCounts=d.counts||{}; lastT=tally(lastCounts);
+        render(lastCounts);
+        const rel=!!d.released;
+        if(rel && !revealed) setRevealed(true, true);
+        else if(!rel && revealed) setRevealed(false);
+        else if(rel && revealed && !resEl.classList.contains('anim')) showBoard(false);
+      });
+    } else {
+      backend.subscribe('polls', id, function(counts){ lastCounts=counts; render(counts); });
+    }
   });
 
   // ---- wire each opinion-spectrum slide ------------------------------------
@@ -6904,7 +7263,7 @@ show(start);
         revealBtn.hidden=!opened; closeBtn.hidden=!opened; resetBtn.hidden=!opened;
         revealBtn.textContent = released ? 'Hide results' : 'Release results';
         hintEl.textContent = released ? 'Results are on every screen.'
-          : (agg.n+' guess'+(agg.n===1?'':'es')+' in — release when the class is ready.');
+          : (agg.n+' guess'+(agg.n===1?'':'es')+' in. Release when the class is ready.');
       } else {
         studentBox.hidden=released;
         if(released) hintEl.textContent='The results are in!';
@@ -8644,7 +9003,9 @@ show(start);
     sec.addEventListener('keydown', e=>{ if(navKeys.indexOf(e.key)>-1) e.stopPropagation(); });
 
     const doneKey='sh-done:'+selfId;
-    let mine=null; try{ mine=JSON.parse(localStorage.getItem(doneKey)); }catch(e){ mine=null; }
+    // Saved as {s:<session>, v:[...]}; an instructor reset writes a new session, which clears a saved response
+    // (Nov 2 2026). Older saves are a bare array and count as session 0.
+    let mine=null, mineS=0; try{ const o=JSON.parse(localStorage.getItem(doneKey)); if(Array.isArray(o)){ mine=o; } else if(o&&o.v){ mine=o.v; mineS=o.s||0; } }catch(e){ mine=null; }
     let selfState={}, preState={};
 
     // aggregate a doc's counts into per-statement {n, mean, bins:[[v,cnt]]}
@@ -8691,6 +9052,7 @@ show(start);
           sec.querySelector('[data-sh-meanlbl="'+i+'"]').textContent=Math.round(cat.mean); }
         else meanEl.hidden=true;
         let st = cat.n ? ('n='+cat.n+' · avg '+Math.round(cat.mean)+'/100 · '+meanLabel(cat.mean)) : 'no responses';
+        if(phase==='post' && pre && pre[i].n) st = 'before n='+pre[i].n+', now '+st;
         statEl.textContent=st;
         // ghost + arrow + delta (post only)
         const ghostEl=sec.querySelector('[data-sh-ghost="'+i+'"]');
@@ -8707,7 +9069,7 @@ show(start);
           deltaEl.hidden=false;
           if(Math.abs(d)<2){ deltaEl.className='sh-delta flat'; deltaEl.textContent='↔ barely moved ('+(d>=0?'+':'')+Math.round(d)+')'; }
           else { deltaEl.className='sh-delta '+(d>0?'better':'worse');
-            deltaEl.textContent=(d>0?'→ ':'← ')+'moved '+Math.abs(Math.round(d))+' pts toward '+(d>0?RIGHT:LEFT); }
+            deltaEl.textContent=(d>0?'→ ':'← ')+'class average moved '+Math.abs(Math.round(d))+' pts toward '+(d>0?RIGHT:LEFT); }
         } else if(phase==='post'){ ghostEl.hidden=true; arrowEl.hidden=true; deltaEl.hidden=true; }
       }
     }
@@ -8733,20 +9095,25 @@ show(start);
 
     if(HOST){
       revealBtn.addEventListener('click', function(){ backend.mergeDoc('polls', selfId, {released:!selfState.released}); });
-      resetBtn.addEventListener('click', function(){ if(confirm('Reset the '+phase+' responses for this question?')) backend.reset('polls', selfId); });
+      resetBtn.addEventListener('click', function(){ if(confirm('Reset the '+phase+' responses for this question?'))
+        Promise.resolve(backend.reset('polls', selfId)).then(function(){ backend.mergeDoc('polls', selfId, {session:Date.now(), released:false}); }); });
     } else {
       if(mine!==null){ ranges.forEach((r,i)=>{ r.value=mine[i]; r.disabled=true; }); }
       submitBtn.addEventListener('click', function(){
         if(mine!==null) return;
         mine=ranges.map(r=>Math.max(0,Math.min(100, parseInt(r.value,10)||0)));
-        localStorage.setItem(doneKey, JSON.stringify(mine));
+        mineS=selfState.session||0; localStorage.setItem(doneKey, JSON.stringify({s:mineS, v:mine}));
         const upd={counts:{}}; mine.forEach((v,i)=>{ upd.counts[i+'_'+v]=backend.inc(1); });
         backend.mergeDocShard('polls', selfId, upd);
         ranges.forEach(r=>r.disabled=true); submitBtn.disabled=true; submitBtn.textContent='Locked in ✓';
         studentBox.hidden=true; render();
       });
     }
-    backend.subscribeDoc('polls', selfId, function(d){ selfState=d||{}; render(); });
+    backend.subscribeDoc('polls', selfId, function(d){ selfState=d||{};
+      if(!HOST && mine!==null && (selfState.session||0)!==mineS){   // the instructor reset this question: vote again
+        mine=null; try{ localStorage.removeItem(doneKey); }catch(e){}
+        ranges.forEach(r=>{ r.disabled=false; r.value=50; }); submitBtn.disabled=false; submitBtn.textContent='Lock in my responses'; studentBox.hidden=false; }
+      render(); });
     if(phase==='post') backend.subscribeDoc('polls', preId, function(d){ preState=d||{}; render(); });
   });
 
@@ -8754,8 +9121,40 @@ show(start);
   // Firestore carries ONLY {open, session, n} — never a name or an email. Student
   // PII is POSTed straight from their browser to the Apps Script endpoint, because
   // the Firestore rules for this project are world-readable.
+  // ---- daily attendance code (opt-in per slide: data-at-code) -------------
+  // Derived from the local date only, so the host screen and every student laptop agree
+  // without a server. Words are easy to read off a projector; the number makes guessing slow.
+  function atDayCode(d){
+    const W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
+      'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+      'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+      'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+      'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+      'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+    const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), str='sos110|attend|'+key+'|ocotillo';
+    let h=2166136261;
+    for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+    h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90);
+  }
+  function atNorm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  if(HOST && attends.some(function(sec){ return sec.dataset.atCode==='1'; }) && !document.querySelector('.at-codepill')){
+    const pill=document.createElement('button'), big=document.createElement('div');
+    pill.type='button'; pill.className='at-codepill'; pill.title='Click to show the code full-screen';
+    big.className='at-codebig'; big.hidden=true;
+    function paint(){
+      const c=atDayCode(new Date());
+      pill.innerHTML='<span>Today&rsquo;s code</span><b>'+c+'</b>';
+      big.innerHTML='<span>Today&rsquo;s attendance code</span><b>'+c+'</b><em>Enter it in the attendance pop-up. Click anywhere to close.</em>';
+    }
+    paint(); setInterval(paint, 60000);
+    pill.addEventListener('click', function(e){ e.stopPropagation(); big.hidden=false; });
+    big.addEventListener('click', function(e){ e.stopPropagation(); big.hidden=true; });
+    document.body.appendChild(pill); document.body.appendChild(big);
+  }
+
   attends.forEach(function(sec){
     const id=sec.dataset.atId, CHAPTER=sec.dataset.atChapter;
+    const NEEDCODE=sec.dataset.atCode==='1';
     const URL_=(window.ATTENDANCE_URL||'').trim();
     // Students submit through a Google Form when one is configured (fast, and
     // Forms does the writing); ATTENDANCE_URL is still what the INSTRUCTOR's
@@ -8798,6 +9197,10 @@ show(start);
           '<label class="at-field"><span class="at-lbl">ASU email</span>'+
             '<input class="at-input" type="email" data-at-email autocomplete="email" '+
             'placeholder="asurite@asu.edu"></label>'+
+          (NEEDCODE ? '<label class="at-field"><span class="at-lbl">Today&rsquo;s code</span>'+
+            '<input class="at-input at-codein" type="text" data-at-code autocomplete="off" autocapitalize="characters" '+
+            'spellcheck="false" placeholder="e.g. SAGUARO-42"></label>'+
+            '<div class="at-hint">Shown in the upper-right corner of the presentation screen.</div>' : '')+
           '<button class="at-submit" type="button" data-at-send>Submit</button>'+
           '<div class="at-msg" data-at-msg></div>'+
         '</div>'+
@@ -8813,6 +9216,7 @@ show(start);
     const firstEl=modal.querySelector('[data-at-first]');
     const lastEl=modal.querySelector('[data-at-last]');
     const mailEl=modal.querySelector('[data-at-email]');
+    const codeEl=modal.querySelector('[data-at-code]');
     const sendBtn=modal.querySelector('[data-at-send]');
     const msgEl=modal.querySelector('[data-at-msg]');
     const formBox=modal.querySelector('[data-at-form]');
@@ -8842,6 +9246,20 @@ show(start);
                           : !ln ? 'Please enter your last name.'
                                 : 'Please use your ASU email address — it must end in @asu.edu.';
         return;
+      }
+      // the daily code only gates Submit: it is checked here and never sent or stored
+      if(codeEl){
+        const ok = atNorm(codeEl.value)!=='' && atNorm(codeEl.value)===atNorm(atDayCode(new Date()));
+        if(!ok){
+          const typed=!!atNorm(codeEl.value);
+          codeEl.value=''; codeEl.classList.add('bad');
+          msgEl.className='at-msg err';
+          msgEl.textContent=(typed ? 'That code is incorrect. ' : 'Please enter today\u2019s code. ')
+            +'Find the correct code in the upper right-hand corner of the presentation screen, then enter it again.';
+          setTimeout(function(){ try{ codeEl.focus(); }catch(e){} }, 30);
+          return;
+        }
+        codeEl.classList.remove('bad');
       }
       sendBtn.disabled=true; sendBtn.textContent='Sending…';
       msgEl.className='at-msg'; msgEl.textContent='';
@@ -8960,6 +9378,7 @@ show(start);
           formBox.hidden=false; doneBox.hidden=true;
           sendBtn.disabled=false; sendBtn.textContent='Submit';
           msgEl.textContent=''; msgEl.className='at-msg';
+          if(codeEl){ codeEl.value=''; codeEl.classList.remove('bad'); }
           modal.hidden=false;
           setTimeout(function(){ try{ firstEl.focus(); }catch(e){} }, 60);
         } else if(!open && !doneBox.hidden===false){ /* leave a finished card up */ }
@@ -9021,5 +9440,21 @@ show(start);
   if(status!=='live') console.info('[interactive] backend =',status,'— add real values to firebase-config.js for cross-device sync.');
 })();
 </script>
-</body>
+<script>
+(function(){
+  function fix(t){ var v=t.nodeValue; if(!v || v.indexOf('—')<0) return;
+    var p=t.parentNode; if(!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return;
+    if(v.trim()==='—'){ t.nodeValue=v.replace('—','–'); return; }
+    var n=(v.match(/—/g)||[]).length;
+    v = n===2 ? v.replace(/\s*—\s*/g, ', ') : v.replace(/\s*—\s*/g, ': ');
+    t.nodeValue=v; }
+  function walk(root){ if(root.nodeType===3){ fix(root); return; }
+    var w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while((n=w.nextNode())) fix(n); }
+  function start(){ walk(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){
+      if(m.type==='characterData') fix(m.target); else m.addedNodes.forEach(walk); }); })
+      .observe(document.body,{childList:true,subtree:true,characterData:true}); }
+  if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script></body>
 </html>
